@@ -380,6 +380,15 @@ pre.out{white-space:pre-wrap;word-break:break-all}
 .cstat{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0}
 .cstat b{display:block;font-size:1.35rem;line-height:1.1}.cstat span{font-size:.8rem;color:var(--mute)}
 .cpick{font-size:.9rem;line-height:1.7;margin-top:8px}
+
+.pgrid{display:inline-grid;gap:2px;font:600 .85rem ui-monospace,Menlo,monospace}
+.pgrid div{min-width:30px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#f2f2ee}
+.pgrid .s1{background:#9fcdb0}.pgrid .hd{background:none;color:var(--mute);font-size:.68rem}
+.pgrid .row{cursor:pointer}.pgrid .pick{outline:2px solid var(--acc);outline-offset:-2px}
+.pgrid .gone{opacity:.25;text-decoration:line-through}
+.prow{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.prow h4{font-size:.85rem;margin:0 0 6px;color:var(--mute);font-weight:600}
+.pnote{font-size:.9rem;margin-top:10px}
 """.replace("@SERIF@", SERIF)
 
 
@@ -1969,7 +1978,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
     # How entries are verified (worked examples; one section per verification route)
     h0v = lambda p: site.href(2, p)
     vroutes = [("cphf", "Covering perfect hash families", 270, True), ("cyclo", "Cyclotomy, by symmetry", 140, True),
-               ("product", "Products of two arrays", 91, False), ("powercz", "Power construction (Colbourn and Zhou)", 50, False),
+               ("product", "Products of two arrays", 91, True), ("powercz", "Power construction (Colbourn and Zhou)", 50, False),
                ("fuse", "Fused and Bush orthogonal arrays", 35, False), ("sms", "Shokri, Moura and Stevens", 19, False),
                ("repcheck", "Column replacement", 10, False), ("small", "Zero sum, Roux doubling, weight classes", 8, False),
                ("derived", "Derived sizes", 0, False), ("bounds", "Lower bounds", 0, False)]
@@ -2035,8 +2044,53 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<div class=facts><div><b>55,509,568,044,910</b><span>sets of 4 columns</span></div><div><b>109,372,340</b><span>checked directly</span></div></div>'
              '<p class=fine>About one set in 500,000. Each of the 140 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. The proof in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, section cyclo-1.</p></div></div>'
              '</section>'
-             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL)
-    vscript = r"""<script>(function(){var P=[7,11,13,19,23],cur=19,sel=[];function prim(p){for(var g=2;g<p;g++){var s={},x=1;for(var i=1;i<p;i++){x=x*g%p;s[x]=1}if(Object.keys(s).length==p-1)return g}}
+             '<section class=vpanel id=product data-panel=product hidden>'
+             '<div class=vbar><a class=vback href="#" data-close>&larr; Back</a><h2>Products of two arrays</h2><span class=cnt>91 verified entries</span></div>'
+             '<div class=vgrid><div>'
+             '<p>Two covering arrays of strength 2 on the same symbols multiply into one with far more columns. The table checks each ingredient once, checks the conditions of the theorem, and builds the product, instead of reading every pair of its columns.</p>'
+             '<div class=thm><b>The product.</b> Take A with N<sub>1</sub> rows and k<sub>1</sub> columns and B with N<sub>2</sub> rows and k<sub>2</sub> columns. The product has a column for every pair (i, j), so k<sub>1</sub>k<sub>2</sub> columns. '
+             'Each row of A gives a row whose column (i, j) holds A\'s entry in column i. Each row of B gives a row whose column (i, j) holds B\'s entry in column j. That is N<sub>1</sub> + N<sub>2</sub> rows. '
+             'Colbourn and Torres-Jimenez (<a href="%s">2013</a>, Corollary 4.3) showed that up to v of those rows can be left out: rows of A that differ from each other in every column, and rows of B that do the same, relabelled to read one symbol each, all different.</div>'
+             '<h3>Why it works</h3>'
+             '<p>Take two columns (i, j) and (i\', j\'). If j and j\' differ, the rows from B show every pair in them, because B covers columns j and j\'. If j = j\', then i and i\' differ and the rows from A show every pair of different symbols. '
+             'A row that reads the same symbol c in every column only ever shows the pair (c, c), and the theorem shows that pair is always shown by another row that stays. So it can go.</p></div>'
+             '<div class=try><h3>Try it: two copies of CA(4; 2, 3, 2)</h3>'
+             '<p>Tap a row of A and a row of B to leave them out. Each is relabelled to read one symbol across, 0 for A and 1 for B. The product shrinks from 8 rows to 6, and every pair of its 9 columns is still covered.</p>'
+             '<div class=prow><div><h4>A</h4><div class=pgrid id=pa></div></div><div><h4>B</h4><div class=pgrid id=pb></div></div></div>'
+             '<div class=prow style="margin-top:14px"><div><h4 id=pph>The product</h4><div class=pgrid id=pp></div></div></div><div class=pnote id=pn aria-live=polite></div></div></div>'
+             '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runprod>Copy</button></div>'
+             '<p>In a copy of the repository, from its top folder. The first certificate leaves out row 0 of each ingredient. The second tries to leave out rows 0 and 1 of A, which agree in column 0.</p>'
+             '<pre class=out id=runprod>cat &gt; prod.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "product-ctj-1", "t": 2, "v": 2,\n "first": {"rows": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]]},\n "second": {"rows": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]]},\n "constant": [[0], [0]],\n "expected": {"N": 6, "k": 9,\n  "array_sha256": "9930408cf8881e9f6b551900a9a79621d8336e7010675c4aedc5ac8bfcfcf2ae"}}\nEOF\npython3 tools/construction_cert.py prod.json --write prod.txt\n./ca_verify prod.txt 2 2\n\nsed \'s/"constant": \\[\\[0\\], \\[0\\]\\]/"constant": [[0, 1], []]/\' prod.json &gt; bad.json\npython3 tools/construction_cert.py bad.json</pre>'
+             '<p class=fine>ca_verify is built with <code>cc -O3 -pthread -o ca_verify ca_verify.c</code>, as in the first example.</p></div>'
+             '<div><h3>What it prints</h3>'
+             '<div class=out>...\nN = 6  k = 9  t = 2  v = 2  sha256 = 9930408c...\n<span class=c>CERTIFICATE VALID</span>\n<span class=c>VERIFIED: CA(N=6; t=2, k=9, v=2) - all 36 column sets fully cover all 4 tuples</span>\n\n<span class=x>FAIL [ctj_constant] top: rows 0 and 1 of the first ingredient agree in column 0, so they cannot both be made constant with distinct symbols</span>\n<span class=x>FAIL [sha256] the rebuilt array has canonical sha256 123cbe46..., the certificate claims 9930408c...</span>\n<span class=x>CERTIFICATE REJECTED: 2 failure(s) in ctj_constant, sha256</span></div>'
+             '<p class=fine>Shortened: the ... stand for the lines that name the certificate and list the checks that pass, and long hashes are cut.</p></div>'
+             '<div><h3>In the table</h3>'
+             '<p>Bai XunDi\'s <a href="%s">CA(335; 2, 2210, 10)</a> is the product of Christopher Smolen\'s CA(120; 2, 13, 10) and Alexander LaVerdi\'s CA(225; 2, 170, 10), with ten rows of the second left out:</p>'
+             '<div class=facts><div><b>120 + 225</b><span>rows in the ingredients</span></div><div><b>&minus;10</b><span>rows left out</span></div><div><b>335 &times; 2,210</b><span>the product</span></div></div>'
+             '<p class=fine>Each of the 91 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. The proof in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, section product-ctj-1.</p></div></div>'
+             '</section>'
+             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL)
+    vscript = r"""<script>(function(){var A=[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],sa=[],sb=[];
+function relabel(M,R,base){var X=M.map(function(r){return r.slice()});for(var c=0;c<3;c++){var m={};R.forEach(function(r,i){m[X[r][c]]=base+i});var src=[0,1].filter(function(s){return !(s in m)}),used=R.map(function(r,i){return base+i}),dst=[0,1].filter(function(s){return used.indexOf(s)<0});src.forEach(function(s,i){m[s]=dst[i]});X.forEach(function(r){r[c]=m[r[c]]})}return X}
+function okS(R,M){for(var i=0;i<R.length;i++)for(var j=i+1;j<R.length;j++)for(var c=0;c<3;c++)if(M[R[i]][c]==M[R[j]][c])return [R[i],R[j],c];return null}
+function grid(id,M,R,cl){var h='<div class=hd></div>';for(var c=0;c<3;c++)h+='<div class=hd>'+c+'</div>';M.forEach(function(r,n){h+='<div class="hd row" data-'+cl+'='+n+'>row '+n+'</div>';r.forEach(function(x){h+='<div class="row s'+x+(R.indexOf(n)>=0?' pick':'')+'" data-'+cl+'='+n+'>'+x+'</div>'})});var g=document.getElementById(id);g.style.gridTemplateColumns='auto repeat(3,30px)';g.innerHTML=h}
+function draw(){var badA=okS(sa,A),badB=okS(sb,A),tot=sa.length+sb.length,over=tot>2;
+grid('pa',A,sa,'a');grid('pb',A,sb,'b');
+var Ar=relabel(A,sa.length&&!badA&&!over?sa:[],0),Br=relabel(A,sb.length&&!badB&&!over?sb:[],sa.length),rows=[];
+Ar.forEach(function(r,n){if(sa.indexOf(n)<0||badA||over)rows.push(['A'+n,[0,1,2].map(function(i){return [0,1,2].map(function(){return r[i]})}).reduce(function(a,b){return a.concat(b)})])});
+Br.forEach(function(r,n){if(sb.indexOf(n)<0||badB||over)rows.push(['B'+n,[0,1,2].map(function(){return r}).reduce(function(a,b){return a.concat(b)})])});
+var h='<div class=hd></div>';for(var i=0;i<3;i++)for(var j=0;j<3;j++)h+='<div class=hd>'+i+','+j+'</div>';rows.forEach(function(r){h+='<div class=hd>'+r[0]+'</div>';r[1].forEach(function(x){h+='<div class=s'+x+'>'+x+'</div>'})});
+var g=document.getElementById('pp');g.style.gridTemplateColumns='auto repeat(9,30px)';g.innerHTML=h;
+var bad=0;for(var a=0;a<9;a++)for(var b=a+1;b<9;b++){var s={};rows.forEach(function(r){s[r[1][a]+''+r[1][b]]=1});if(Object.keys(s).length<4)bad++}
+document.getElementById('pph').textContent='The product: '+rows.length+' rows, 9 columns (i, j)';
+var n=document.getElementById('pn');
+if(badA||badB){var z=badA||badB;n.innerHTML='<span style="color:#b3261e;font-weight:700">Rows '+z[0]+' and '+z[1]+' of '+(badA?'A':'B')+' agree in column '+z[2]+', so they cannot both read one symbol each. Nothing is left out.</span>'}
+else if(over){n.innerHTML='<span style="color:#b3261e;font-weight:700">At most v = 2 rows can be left out in all.</span>'}
+else n.innerHTML=(bad?'<span style="color:#b3261e;font-weight:700">'+bad+' of 36 column pairs miss a pair of symbols.</span>':'<span style="color:var(--ver);font-weight:700">All 36 pairs of columns show all 4 pairs of symbols: a CA('+rows.length+'; 2, 9, 2).</span>')+(tot?'':' Tap a row of A and a row of B to leave them out.');
+document.querySelectorAll('#pa .row,#pb .row').forEach(function(x){x.addEventListener('click',function(){var isA='a' in x.dataset,n=+(isA?x.dataset.a:x.dataset.b),L=isA?sa:sb,i=L.indexOf(n);if(i>=0)L.splice(i,1);else L.push(n);draw()})})}
+draw()})();
+(function(){var P=[7,11,13,19,23],cur=19,sel=[];function prim(p){for(var g=2;g<p;g++){var s={},x=1;for(var i=1;i<p;i++){x=x*g%p;s[x]=1}if(Object.keys(s).length==p-1)return g}}
 function C(n,k){if(k<0||k>n)return 0;var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
 function build(p){var g=prim(p),lg={},x=1;for(var i=0;i<p-1;i++){lg[x]=i;x=x*g%p}var A=[];for(var r=0;r<p;r++){var row=[];for(var c=0;c<p;c++)row.push(c==r?0:lg[((c-r)%p+p)%p]%2);A.push(row)}return {A:A,g:g,lg:lg}}
 function cov(A,S){var s={};A.forEach(function(r){s[S.map(function(c){return r[c]}).join('')]=1});return Object.keys(s).length}
