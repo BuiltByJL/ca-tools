@@ -5,6 +5,7 @@ import csv
 import datetime
 import html
 import json
+import math
 import os
 import re
 import subprocess
@@ -298,6 +299,73 @@ table.lg,.cl,.doc table{display:block;overflow-x:auto;white-space:normal}
 @media (max-width:400px){:root{--nf:15px}}
 @media (max-width:374px){:root{--bh:36px;--nf:14px}.top .in>b .brand,.top .in>b .brand span{letter-spacing:.02em}}
 @media (max-width:340px){:root{--bh:34px;--nf:12px}.top .in{column-gap:8px}}
+
+.vfi{max-width:88rem;margin:0 auto;padding:6px var(--side) 48px}
+.vintro p{max-width:72rem}
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:18px 0 0}
+.routes[hidden]{display:none}
+.routes a,.routes span.rt{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;color:inherit;text-decoration:none}
+.routes a:hover{border-color:#5fa77d}
+.routes b{display:block;font-size:.98rem}.routes i{font-style:normal;color:var(--mute);font-size:.84rem}
+.routes .soon{opacity:.55}
+.routes .n{float:right;font-weight:700;color:var(--ver)}
+.vpanel{margin-top:20px}
+.vpanel[hidden]{display:none}
+.vpanel:target{animation:none}
+.vbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.vback{display:inline-flex;align-items:center;gap:6px;background:var(--fg);color:#fff !important;text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 16px;border-radius:8px}
+.vback:hover{background:#000}
+.vbar h2{font-family:@SERIF@;font-weight:400;font-size:2rem;margin:0;line-height:1.1}
+.vbar .cnt{color:var(--mute);font-size:.95rem}
+.vgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-top:22px;align-items:start}
+.vgrid p{line-height:1.6;margin:0 0 12px}
+.vgrid h3,.vfoot h3{font-size:1.02rem;margin:0 0 8px}
+.thm{border-left:3px solid var(--ver);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;line-height:1.6;margin:0 0 18px}
+.try{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.try p{color:var(--mute);font-size:.93rem}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
+.vecs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.vecs .vc{text-align:center}
+.vecs .vc span{display:block;font-size:.72rem;color:var(--mute);margin-bottom:3px}
+.vecs button{font:700 1rem ui-monospace,Menlo,monospace;min-width:68px;height:48px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.vecs button:hover{border-color:#5fa77d}
+.vecs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pairs2{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:1.9}
+.pairs2 .ok{color:var(--ver);font-weight:700}.pairs2 .no{color:#b3261e;font-weight:700}
+.verdict{margin-top:10px;font-weight:700}
+.verdict.ok{color:var(--ver)}.verdict.no{color:#b3261e}
+.arrg{display:inline-grid;grid-template-columns:repeat(5,auto);gap:3px;font:600 .9rem ui-monospace,Menlo,monospace}
+.arrg div{min-width:38px;height:27px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.arrg .hd{color:var(--mute);font-size:.7rem}
+.arrg .b{color:var(--mute);font-size:.7rem;font-weight:500;justify-content:flex-start;padding-right:4px}
+.arrg .s0{background:#f2f2ee}.arrg .s1{background:#d7ebde}.arrg .s2{background:#9fcdb0}
+.vfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.runh{display:flex;justify-content:space-between;align-items:center}
+.runh h3{margin:0}
+.copy{font:600 .82rem system-ui;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.copy:hover{border-color:#5fa77d}
+pre.out{overflow-x:auto;white-space:pre}
+.out{background:#1d1d1f;color:#e8e8e3;border-radius:10px;padding:14px 18px;font:.8rem/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:0 0 10px}
+.out .c{color:#9fcdb0}.out .x{color:#ff8a80}
+.vfoot p{line-height:1.6;margin:0 0 8px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 8px}
+.facts b{display:block;font-size:1.5rem;line-height:1.1}.facts span{font-size:.82rem;color:var(--mute)}
+@media (max-width:1200px){.vfoot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vfoot>div:last-child{grid-column:1/-1}}
+@media (max-width:1000px){.vgrid,.vfoot{grid-template-columns:1fr;gap:24px}}
+@media (max-width:560px){.trow{grid-template-columns:1fr}}
+
+.cw{position:relative}
+.cw .code{padding-right:76px}
+.cpb{position:absolute;top:10px;right:10px;font:600 .78rem system-ui;padding:5px 10px;border-radius:6px;border:1px solid #555;background:#2b2b2d;color:#e8e8e3;cursor:pointer}
+.cpb:hover{background:#3a3a3d}
+.steps{list-style:none;counter-reset:st;margin:0;padding:0}
+.steps>li{counter-increment:st;margin:0 0 18px;padding-left:38px;position:relative}
+.steps>li:before{content:counter(st);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--fg);color:#fff;font:700 .8rem system-ui;display:flex;align-items:center;justify-content:center}
+.steps>li>p{margin:2px 0 8px}
+.steps .exp{font-size:.86rem;color:var(--mute)}
+.steps .exp code{color:var(--fg);word-break:break-all}
+.chk.one{grid-template-columns:1fr}
+.chk .intro{max-width:60rem}
 """.replace("@SERIF@", SERIF)
 
 
@@ -347,7 +415,7 @@ class Site:
         self.write(path, doc)
 
 
-SEARCH_JS = r"""(function(){var b=document.querySelector('.mb'),n=document.getElementById('nv');if(!b||!n)return;function sh(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}b.addEventListener('click',function(){sh(!n.classList.contains('open'))});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&n.classList.contains('open')){sh(false);b.focus()}});document.addEventListener('click',function(e){if(n.classList.contains('open')&&!n.contains(e.target)&&!b.contains(e.target))sh(false)})})();(function(){var me=document.currentScript,root=me.getAttribute('data-root')||'',pv=me.getAttribute('data-preview')=='1',q=document.getElementById('q'),box=document.getElementById('qr'),loaded=false,act=-1,items=[];
+SEARCH_JS = r"""(function(){document.querySelectorAll('.code').forEach(function(c){var w=document.createElement('div');w.className='cw';c.parentNode.insertBefore(w,c);w.appendChild(c);var b=document.createElement('button');b.type='button';b.className='cpb';b.textContent='Copy';w.appendChild(b);b.addEventListener('click',function(){var t=c.innerText.replace(/\s+$/,'')+'\n';function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}try{navigator.clipboard.writeText(t).then(ok,function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}})})})();(function(){var b=document.querySelector('.mb'),n=document.getElementById('nv');if(!b||!n)return;function sh(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}b.addEventListener('click',function(){sh(!n.classList.contains('open'))});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&n.classList.contains('open')){sh(false);b.focus()}});document.addEventListener('click',function(e){if(n.classList.contains('open')&&!n.contains(e.target)&&!b.contains(e.target))sh(false)})})();(function(){var me=document.currentScript,root=me.getAttribute('data-root')||'',pv=me.getAttribute('data-preview')=='1',q=document.getElementById('q'),box=document.getElementById('qr'),loaded=false,act=-1,items=[];
 function load(cb){if(loaded){cb();return}var s=document.createElement('script');s.src=root+'assets/sindex.js';s.onload=function(){loaded=true;cb()};document.head.appendChild(s)}
 function norm(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 function url(p){if(pv&&(p===''||p.slice(-1)=='/'))p+='index.html';return root+p}
@@ -649,6 +717,77 @@ def fam(ver, rungs):
 PREVIEW_CELLS = 200000
 
 
+
+PY_RATE = 2.3e6     # entry reads per second of ca_verify.py on one core (CA(83; 4, 83, 2): 1.5e8 in 66 s, 2026-12-15)
+PY_LIMIT = 1.5e8    # above this the array page leads with the C checker
+C_RATE = 5e9       # entry reads per second of ca_verify.c on one core (conservative: 2.1e12 in 21.6 s on 2 cores, binary; 8e9 one-hot, 2026-12-15)
+CLONE = "git clone --depth 1 https://github.com/chrispbsmolen/ca-tools\ncd ca-tools"
+EXP_RE = re.compile(r"^(smc-1|smc-1-affine)(\+pairs (\d+(?:,\d+)*))?((?:\+fuse \d+>\d+|\+fuse2 \d+)*)$")
+
+
+def human_time(sec):
+    if sec < 90:
+        return "about a minute or less"
+    if sec < 5400:
+        return "about %d minutes" % round(sec / 60)
+    if sec < 2 * 86400:
+        return "about %d hours" % round(sec / 3600)
+    return "about %d days" % round(sec / 86400)
+
+
+def cphf_steps(x):
+    """the commands that recheck a CPHF certificate row of CERTIFICATES.csv, as (title, explanation, code, expect)"""
+    n, k, q, t = (int(z) for z in re.match(r"CPHF\((\d+); (\d+), (\d+), (\d+)\)", x["family"]).groups())
+    m = EXP_RE.match(x["expansion"])
+    if not m:
+        return None
+    affine = m.group(1) == "smc-1-affine"
+    pairs = m.group(3)
+    fuses = re.findall(r"\+(fuse \d+>\d+|fuse2 \d+)", m.group(4))
+    if pairs and fuses or len(fuses) > 1:
+        return None
+    F = "table/certificates/" + x["file"]
+    base = "./cphfcheck %s %d %d" % (F, t, q)
+    st = [("Get the table and build the checker", "A shallow copy of the repository and the C program that checks hash families.",
+           CLONE + "\ncc -O3 -o cphfcheck tools/cphf/cphfcheck.c -lm", ""),
+          ("See how long the exact check takes", "It looks for a shortcut the family allows (a symmetry, or rows that progress regularly) and estimates the time on this computer for each exact method.",
+           base + " estimate", "The last line names the cheapest method and its time in seconds."),
+          ("Run the exact check", "Every set of %d columns, directly or through the shortcut the estimate chose." % t,
+           base + " auto", "It ends with <code>uncovered 0</code> and <code>RESULT: CPHF(%d; %d, %d, %d)</code>." % (n, k, q, t)),
+          ("Confirm it is the family in the table", "The family written in its canonical form, then its SHA-256.",
+           base + " canon family.txt\nsha256sum family.txt", "<code>%s</code>" % x["family_sha256"])]
+    if x["array_sha256"]:
+        ex = " affine" if affine else ""
+        if pairs:
+            code = ("mkfifo ex.fifo ca.fifo\nsha256sum < ca.fifo &\npython3 tools/cphf_cert.py pairs %d %d %d %s ex.fifo ca.fifo &\n%s expand ex.fifo affine; wait\nrm ex.fifo ca.fifo" % (n, q, t, pairs, base))
+            why = "The array is written into a pipe, the repeated runs of the paired rows are left out, and the result is hashed without being stored."
+        elif fuses and fuses[0].startswith("fuse2"):
+            vv = int(fuses[0].split()[1])
+            code = ("cc -O3 -o fuse2 tools/cphf/fuse2.c\nmkfifo ex.fifo\n./fuse2 %d %d 1000 1 < ex.fifo &\n%s expand ex.fifo%s; wait\nrm ex.fifo" % (vv, t, base, ex))
+            why = "The array is written into a pipe, symbol %d is removed with two runs (Colbourn, K&eacute;ri, Rivas Soriano and Schlage-Puchta 2010, Lemma 3.1), and fuse2 prints the hash of the result." % vv
+        elif fuses:
+            a, b = fuses[0].split()[1].split(">")
+            code = ("mkfifo ex.fifo\nawk '{for(i=1;i<=NF;i++)if($i==%s)$i=%s}1' ex.fifo | sha256sum &\n%s expand ex.fifo%s; wait\nrm ex.fifo" % (a, b, base, ex))
+            why = "The array is written into a pipe, symbol %s is written as %s, and the result is hashed without being stored." % (a, b)
+        else:
+            code = "mkfifo ca.fifo\nsha256sum < ca.fifo &\n%s expand ca.fifo%s; wait\nrm ca.fifo" % (base, ex)
+            why = "The array is written into a pipe and hashed without being stored."
+        st.append(("Build the array and compare its hash", why, code, "<code>%s</code>" % x["array_sha256"]))
+    return st
+
+
+def cons_steps(x):
+    return [("Get the table", "A shallow copy of the repository. The checker needs only Python.", CLONE, ""),
+            ("Check the certificate and rebuild the array", "It checks every hypothesis of the theorem the certificate uses, exactly, then builds the array and hashes it.",
+             "python3 tools/construction_cert.py table/constructions/" + x["file"],
+             "It ends with <code>CERTIFICATE VALID</code>, after a line with <code>N = %s</code>, <code>k = %s</code> and <code>sha256 = %s</code>." % (x["N"], x["k"], x["array_sha256"]))]
+
+
+def steps_html(st):
+    return "<ol class=steps>%s</ol>" % "".join(
+        '<li><p><b>%s.</b> %s</p><div class=code>%s</div>%s</li>' % (E(a), b, E(c), ('<p class=exp>Expect: %s</p>' % d) if d else "")
+        for a, b, c, d in st)
+
 def previewable(m):
     return not m["file"].endswith(".gz") and int(m["N"]) * int(m["k"]) <= PREVIEW_CELLS and not (m.get("location") or "").startswith("http")
 
@@ -710,7 +849,7 @@ def main():
         for x in csv.DictReader(open(cfile0, newline="", encoding="utf-8")):
             m = re.match(r"CPHF\((\d+); (\d+), (\d+), (\d+)\)", x["family"])
             if m:
-                cf = dict(family="CPHF(%s; %s, %s, %s)" % m.groups(), t=int(m.group(4)), q=int(m.group(3)), file=x["file"])
+                cf = dict(family="CPHF(%s; %s, %s, %s)" % m.groups(), t=int(m.group(4)), q=int(m.group(3)), file=x["file"], sha=x["array_sha256"], fsha=x["family_sha256"])
                 certs.setdefault(x["array_sha256"], cf)
                 certs.setdefault("f:" + x["family_sha256"], cf)
 
@@ -818,6 +957,22 @@ def main():
         for x in csv.DictReader(open(cfile1, newline="", encoding="utf-8")):
             if x.get("array_sha256"):
                 cons_sha.setdefault(x["array_sha256"], x["file"])
+    cons_rows = list(csv.DictReader(open(cfile1, newline="", encoding="utf-8"))) if os.path.exists(cfile1) else []
+    cert_rows = list(csv.DictReader(open(cfile0, newline="", encoding="utf-8"))) if os.path.exists(cfile0) else []
+    cons_path = {x["file"]: "cert/c/%s/" % re.sub(r"\.cert\.json$", "", x["file"]) for x in cons_rows}
+    nfile = collections.Counter(x["file"] for x in cert_rows)
+    cphf_path = {}
+    for x in cert_rows:
+        b0 = "cert/f/%s/" % re.sub(r"\.txt$", "", x["file"])
+        cphf_path[(x["file"], x["array_sha256"], x["N"])] = b0 if nfile[x["file"]] == 1 else b0 + "%s-%s/" % (x["N"], (x["array_sha256"] or x["family_sha256"])[:8])
+    cons_page = {}
+    for x in cons_rows:
+        if x.get("array_sha256"):
+            cons_page.setdefault(x["array_sha256"], cons_path[x["file"]])
+    cphf_page = {}
+    for x in cert_rows:
+        if x.get("array_sha256"):
+            cphf_page.setdefault(x["array_sha256"], cphf_path[(x["file"], x["array_sha256"], x["N"])])
     wfile = os.path.join(tdir, "withdrawn_files.csv")
     withdrawn = {x["sha256"] for x in csv.DictReader(open(wfile, newline="", encoding="utf-8"))} if os.path.exists(wfile) else set()
     fdrv = collections.defaultdict(list)
@@ -1046,7 +1201,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
             bo = ", ".join('<a href="%s">%s</a>' % (h(ref_path(i)), E(R.ref_label(i))) for i in x["builds_on"])
             bo = ", ".join(([bo] if bo else []) + ['<a href="%s">%s</a>' % (E(u), E(w)) for w, u in x["own"]])
             arr = ('<a href="%s">%s</a>' % (h(array_path[x["sha"]]), ca(x["N"], t, x["k1"], v))) if x["sha"] else (
-                ('<a href="%s/tree/main/table/constructions/%s">construction certificate</a><span class=sub>builds the array; checked exactly</span>' % (REPO_URL, x["ccert"])) if x["ccert"] else
+                ('<a href="%s">construction certificate</a><span class=sub>builds the array; checked exactly; rebuild it yourself</span>' % h(cons_path[x["ccert"]])) if x["ccert"] else
                 ('<span class=mute>checked; file no longer stored</span><span class=sub><a href="%stable/withdrawn_files.csv">why</a></span>' % RAW) if x["gone"] else '<span class=mute>none on file</span>')
             also = sorted((int(m["k"]), m["sha256"]) for m in arrays if int(m["t"]) == t and int(m["v"]) == v and int(m["N"]) == x["N"]
                           and x["k0"] <= int(m["k"]) <= x["k1"] and m["sha256"] != x["sha"] and m["sha256"] in array_path)
@@ -1080,8 +1235,8 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
             if cf and x["sha"]:
                 arr += '<span class=sub>family: <a href="%s">%s</a></span>' % (h("cphf/t%d/q%d/" % (cf["t"], cf["q"])), E(cf["family"]))
             elif cf:
-                arr = '<a href="%s">%s</a><span class=sub>family on file</span>%s' % (
-                    h("cphf/t%d/q%d/" % (cf["t"], cf["q"])), E(cf["family"]), ('<span class=sub>%s</span>' % E(array_by_text(R, x["cert_row"]))) if R.credit_of(x["cert_row"]) else "")
+                arr = '<a href="%s">%s</a><span class=sub>family on file, <a href="%s">rebuild it yourself</a></span>%s' % (
+                    h("cphf/t%d/q%d/" % (cf["t"], cf["q"])), E(cf["family"]), h(next(v for kk, v in cphf_path.items() if kk[0] == cf["file"] and (kk[1] == cf["sha"] or not cf["sha"]))), ('<span class=sub>%s</span>' % E(array_by_text(R, x["cert_row"]))) if R.credit_of(x["cert_row"]) else "")
             trs.append('<tr id="k%d" class="%s" data-f="%s"><td class=n>%s</td><td class="n big">%s</td><td class=n>%s</td><td class=n>%s</td><td>%s</td>'
                        '<td class=rb>%s</td><td>%s%s</td><td class=a>%s</td></tr>' % (
                            x["k1"], "closed" if x["closed"] else "", " ".join(["all"] + (["arr"] if (x["sha"] or x["cert"] or x["ccert"]) else []) + (["ver"] if x["verified"] else []) + (["opt"] if x["opt_from"] is not None else []) + (["new"] if x["new"] else [])), kr, format(x["N"], ","), lbt,
@@ -1192,6 +1347,36 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
             rb, rrefs = pc[3]
             fh = fr_here(pc[2])
             fr_dd += "<dt>earliest known source of the size</dt><dd>%s%s</dd>" % ((E(rb) if rb else " ".join('<span class=rbi><a href="%s">%s</a>%s</span>' % (h(ref_path(i)), E(R.ref_label(i)), "," if j < len(rrefs) - 1 else "") for j, i in enumerate(rrefs))), ('<span class=sub>%s</span>' % fh if fh else ""))
+        unpack = ("unzip %s %s\n" % (os.path.basename(loc.split("::")[0]), m["member"])) if m.get("member") else ("gunzip %s\n" % fn) if fn.endswith(".gz") else ""
+        afile = m["member"] if m.get("member") else fn[:-3] if fn.endswith(".gz") else fn
+        work = n * math.comb(k, t)
+        pyl = "python3 ca_verify.py %s %d %d" % (afile, t, v)
+        cl = "cc -O3 -pthread -o ca_verify ca_verify.c\n./ca_verify %s %d %d" % (afile, t, v)
+        what = "It looks at every set of %d columns and confirms each one shows all %s combinations of the %d symbols." % (t, format(v ** t, ","), v)
+        if work <= PY_LIMIT:
+            how = ('<p>Download the array and the checker <a href="%sca_verify.py">ca_verify.py</a>, which needs only Python. %s</p>' % (RAW, what))
+            code = unpack + pyl
+            alt = ' For large arrays the faster C checker <a href="%sca_verify.c">ca_verify.c</a> gives the same answer.' % RAW
+        else:
+            how = ('<p>Download the array and the C checker <a href="%sca_verify.c">ca_verify.c</a>, which needs a C compiler (cc or gcc on Linux, the command line tools of Xcode on a Mac). %s</p>' % (RAW, what))
+            code = unpack + cl
+            alt = ' The Python checker <a href="%sca_verify.py">ca_verify.py</a> gives the same answer but takes far longer.' % RAW
+            csec = work / C_RATE
+            if csec > 3600:
+                alt += (' On one core this check takes %s. It runs on 4 threads by default (set the number after v, up to 64), '
+                        'and it splits across computers: run <span class=mono>./ca_verify %s %d %d 4 0/8</span> through <span class=mono>7/8</span>, and the array is a covering array when all eight print VERIFIED.') % (human_time(csec), afile, t, v)
+        rebuild = ""
+        cf_sha = cons_page.get(sha) or cphf_page.get(sha)
+        if cf_sha:
+            if work > PY_LIMIT and work / C_RATE > 86400:
+                how = ('<p>Checking every set of %d columns of this array directly takes %s on one core, so the table checked it through its certificate, a short recipe that builds it. '
+                       '<a href="%s"><b>Rebuild it from the certificate and check it</b></a>, which is a small fraction of the work.</p><p>To check the array itself anyway, download it and the C checker <a href="%sca_verify.c">ca_verify.c</a>.</p>') % (t, human_time(work / C_RATE), h(cf_sha), RAW)
+                alt = alt.replace(' On one core this check takes %s.' % human_time(work / C_RATE), '')
+            else:
+                rebuild = ' This array also has a certificate: <a href="%s">rebuild it from the certificate and check that</a>.' % h(cf_sha)
+        chk_html = ('<section class=chk id=check><div><h2>Verify this array</h2>%s</div>'
+                    '<div><div class=code>%s</div><p class=mute>A correct array prints <span class=mono>VERIFIED: CA(N=%d; t=%d, k=%d, v=%d)</span>. '
+                    'Anything missing is listed by column and value.%s%s</p></div></section>') % (how, E(code), n, t, k, v, alt, rebuild)
         body = ('<main class=wrapw><div class=arr><section><p class=crumb><a href="%s">Table</a> / <a href="%s">t=%d v=%d</a> / k = %s</p>'
                 '<h1 style="font-size:2rem;margin:0 0 4px">%s %s</h1><p class=mute style="margin:0 0 20px">An array of %s rows and %s columns on %d symbols in which every %d columns show all %s combinations.</p>'
                 '<dl>%s%s<dt>entered</dt><dd>%s</dd><dt>construction</dt><dd>%s</dd><dt>lower bound</dt><dd>%s</dd>'
@@ -1203,14 +1388,56 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
             E(m["verify_stamp"]), stxt, ('<h2>Builds on</h2><ol>%s</ol>' % refs) if refs else "",
             dl, E(dll), h(row_path(t, v, k)), "#check", sha,
             ('<h2 style="font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:24px 0 8px">The array</h2><div class=grid tabindex=0 role=region aria-label="The array, first rows">%s</div>' % E(preview)) if preview else "",
-            ('<section class=chk id=check><div><h2>Verify this array</h2><p>Download the array and the checker <a href="%sca_verify.py">ca_verify.py</a>, which needs only Python. '
-             'It looks at every set of %d columns and confirms each one shows all %s combinations of the %d symbols.</p></div>'
-             '<div><div class=code>%spython3 ca_verify.py %s %d %d</div><p class=mute>A correct array prints <span class=mono>VERIFIED: CA(N=%d; t=%d, k=%d, v=%d)</span>. '
-             'Anything missing is listed by column and value. For large arrays the faster C checker <a href="%sca_verify.c">ca_verify.c</a> gives the same answer.</p></div></section>') % (
-                RAW, t, format(v ** t, ","), v, ("unzip %s %s\n" % (E(os.path.basename(loc.split("::")[0])), E(m["member"]))) if m.get("member") else ("gunzip %s\n" % E(fn)) if fn.endswith(".gz") else "", E(m["member"] if m.get("member") else fn[:-3] if fn.endswith(".gz") else fn), t, v, n, t, k, v, RAW))
+            chk_html)
         site.page(path + "index.html", "%s covering array" % ca(n, t, k, v),
                   "A verified covering array %s: %s rows, strength %d, %s columns, %d symbols, with credit, construction and download." % (ca(n, t, k, v), format(n, ","), t, format(k, ","), v),
                   body, "Table")
+
+    CONS_NAMES = {"powercz-1": "Power construction (Colbourn and Zhou 2012, Theorem 2.2 with Lemma 2.3)",
+                  "powercz-2": "Power construction with relabelled blocks (Colbourn and Zhou 2012)",
+                  "fuse-1": "Fusing symbols (Colbourn, Kéri, Rivas Soriano and Schlage-Puchta 2010, Lemma 3.1)",
+                  "cyclo-1": "Cyclotomy (Colbourn 2010), checked by its symmetry", "bush-1": "Bush orthogonal array (Bush 1952)",
+                  "derive-1": "Derived array", "product-1": "Direct product", "product-ctj-1": "Product with constant rows (Colbourn and Torres-Jimenez 2013, Corollary 4.3)",
+                  "sms51-1": "Shokri, Moura and Stevens, Theorem 5.1", "sms65-1": "Shokri, Moura and Stevens, Theorem 6.2",
+                  "sm-xplication-1": "Shokri and Moura, x-plication", "roux-1": "Roux-type doubling (Martirosyan and Colbourn 2005, Corollary 2.2)",
+                  "weightclass-1": "Weight classes, checked by their symmetry", "zerosum-1": "Zero-sum orthogonal array of index one"}
+
+    def cert_page(path, title, kind_dd, dl_url, dl_label, sha_line, steps, intro, t, v, k, n, sha):
+        d = path.count("/")
+        h = lambda p, d=d: site.href(d, p)
+        apage = array_path.get(sha)
+        tgt = ('<a href="%s">%s</a>, the array page' % (h(apage), ca(n, t, k, v))) if apage else ('<a href="%s">%s</a>' % (h(row_path(t, v, k)), ca(n, t, k, v)))
+        body = ('<main class=wrapw><div class=arr><section><p class=crumb><a href="%s">Table</a> / <a href="%s">t=%d v=%d</a> / k = %s / certificate</p>'
+                '<h1 style="font-size:2rem;margin:0 0 4px">%s</h1><p class=mute style="margin:0 0 20px">A certificate: a short recipe that builds %s. '
+                'The table checks the recipe exactly instead of storing the array, and anyone can do the same with the steps below.</p>'
+                '<dl><dt>builds</dt><dd>%s</dd>%s</dl></section>'
+                '<aside><a class=dlb href="%s">%s</a><div class=dls><a href="%s">Table row</a><a href="#check">Rebuild it</a></div><div class=sha>%s</div></aside></div>'
+                '<section class="chk one" id=check><div class=intro><h2>Rebuild and verify</h2><p>%s Run these in a terminal. They work on Linux and on a Mac with the command line tools of Xcode, where <code>sha256sum</code> is <code>shasum -a 256</code>.</p></div>'
+                '<div>%s</div></section></main>') % (
+            h(""), h(cell_path(t, v)), t, v, format(k, ","), E(title), ca(n, t, k, v), tgt, kind_dd, dl_url, E(dl_label), h(row_path(t, v, k)), sha_line, intro, steps_html(steps))
+        site.page(path + "index.html", "%s: rebuild and verify" % title, "How to rebuild %s from its certificate and check it exactly." % ca(n, t, k, v), body, "Table")
+
+    for x in cons_rows:
+        t, v, k, n = int(x["t"]), int(x["v"]), int(x["k"]), int(x["N"])
+        kind = CONS_NAMES.get(x["construction"], x["construction"])
+        dd = ("<dt>construction</dt><dd>%s</dd><dt>the table's check</dt><dd>%s</dd>" % (E(kind), E(x["check"])) +
+              ("<dt>how it works</dt><dd><a href=\"%s/blob/main/tools/CONSTRUCTION_CERT.md\">tools/CONSTRUCTION_CERT.md</a>, the theorem, its hypotheses and the proof the checker follows</dd>" % REPO_URL))
+        cert_page(cons_path[x["file"]], "Construction certificate for " + ca(n, t, k, v), dd, RAW + "table/constructions/" + x["file"], "Download the certificate",
+                  "array sha256 %s" % x["array_sha256"], cons_steps(x),
+                  "The checker reads the certificate, checks each hypothesis of the theorem exactly, builds the array and compares its hash with the table's.", t, v, k, n, x["array_sha256"])
+    for x in cert_rows:
+        st = cphf_steps(x)
+        if not st:
+            continue
+        t, v, k, n = int(x["t"]), int(x["v"]), int(x["k"]), int(x["N"])
+        dd = ("<dt>family</dt><dd>%s, <a href=\"%s\">all families for t = %s, q = %s</a></dd><dt>expansion</dt><dd>%s</dd><dt>the table's check</dt><dd>%s</dd>"
+              "<dt>how it works</dt><dd><a href=\"%s\">How entries are verified</a> walks through a small family by hand</dd>") % (
+            E(x["family"]), site.href(cphf_path[(x["file"], x["array_sha256"], x["N"])].count("/"), "cphf/t%s/q%s/" % (re.match(r"CPHF\(\d+; \d+, (\d+), (\d+)\)", x["family"]).group(2), re.match(r"CPHF\(\d+; \d+, (\d+), (\d+)\)", x["family"]).group(1))),
+            re.match(r"CPHF\(\d+; \d+, (\d+), (\d+)\)", x["family"]).group(2), re.match(r"CPHF\(\d+; \d+, (\d+), (\d+)\)", x["family"]).group(1),
+            E(x["expansion"]), E(x["check"]), site.href(cphf_path[(x["file"], x["array_sha256"], x["N"])].count("/"), "learn/verified/#cphf"))
+        cert_page(cphf_path[(x["file"], x["array_sha256"], x["N"])], x["family"] + " for " + ca(n, t, k, v), dd, RAW + "table/certificates/" + x["file"], "Download the family",
+                  "family sha256 %s" % x["family_sha256"] + (("<br>array sha256 %s" % x["array_sha256"]) if x["array_sha256"] else ""), st,
+                  "The family is checked exactly, then expanded into the array, and both hashes are compared with the table's.", t, v, k, n, x["array_sha256"])
 
     use = collections.defaultdict(list)
     for r in rows:
@@ -1656,7 +1883,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
                  '<main class=wrapw><p>Every family here is stored as a certificate, checked exactly over all sets of t columns, and expands to an array in the table. '
                  'Sizes cited from Colbourn\'s tables come without their families, so only those sizes are in the table.</p>'
                  '<div class=ctw><table class=ctg><thead><tr><th scope=col>t \\ q</th>%s</tr></thead><tbody>%s</tbody></table></div>'
-                 '<p class=mute style="font-size:.88rem">All families: <a href="%s">table/certificates/CERTIFICATES.csv</a>. How to rebuild and recheck them: <a href="%s">tools/cphf/README.md</a>.</p></main>') % (
+                 '<p class=mute style="font-size:.88rem">All families: <a href="%s">table/certificates/CERTIFICATES.csv</a>. Every family has its own page with the commands to rebuild and recheck it, linked from the list for its t and q, and the details are in <a href="%s">tools/cphf/README.md</a>.</p></main>') % (
             h1(ref_path("cphf-smc2006")) if "cphf-smc2006" in R.REFS else REPO_URL, format(sum(len(M[f]["head"]) for f in ("cphfCA", "scphfCA") if f in M), ","), format(len(cph), ","), format(sum(1 for x in cph if x["best"]), ","), len(ts), len(qs), head, "".join(body_rows),
             REPO_URL + "/blob/main/table/certificates/CERTIFICATES.csv", REPO_URL + "/blob/main/tools/cphf/README.md")
         site.page("cphf/index.html", "Covering perfect hash families: certificates on file", "Covering perfect hash families CPHF(n; k, q, t) behind the covering array table, each checked exactly, with the array it gives.", cbody, "Methods")
@@ -1673,9 +1900,10 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
                 msl = maint_slug(x["row"]) if x["row"] is not None else None
                 ent = ('<span class=sub>entered by %s, the table\'s maintainer (submission <a href="%s/tree/main/submissions/%s">%s</a>)</span>'
                        % (MAINTAINER, REPO_URL, E(msl), E(msl))) if msl else ""
-                trs.append('<tr><td class=n>%d</td><td class=n>%s</td><td class=a>%s</td><td>%s</td><td>%s%s</td><td><a href="%s">%s</a><span class=sub>%s</span></td></tr>' % (
+                cpk = next((pp for kk, pp in cphf_path.items() if kk[0] == x["file"] and str(kk[2]) == str(x["N"])), None)
+                trs.append('<tr><td class=n>%d</td><td class=n>%s</td><td class=a>%s</td><td>%s</td><td>%s%s</td><td><a href="%s">%s</a><span class=sub>%s</span>%s</td></tr>' % (
                     x["n"], format(x["k"], ","), ca_l, tags, E(x["credit"]), ent, RAW + "table/certificates/" + x["file"], E(x["file"]),
-                    E(("Sherwood form, " if "affine" in x["exp"] else "") + "; ".join(x["checks"]))))
+                    E(("Sherwood form, " if "affine" in x["exp"] else "") + "; ".join(x["checks"])), ('<span class=sub><a href="%s">rebuild and verify it yourself</a></span>' % h(cpk)) if cpk else ""))
             pb = ('<div class=pageh><div class=in><div><p class=crumb><a href="%s">CPHFs</a> / t=%d q=%d</p><h1>CPHF(n; k, %d, %d)</h1>'
                   '<p>Covering perfect hash families of strength %d over the field with %d elements on file, smallest n first. Best on file marks the families no other here beats: none has n as small with k as large.</p></div></div></div>'
                   '<main class=wrapw><table class=lg><thead><tr><th class=n>n</th><th class=n>k</th><th>gives</th><th>status</th><th>built by</th><th>certificate</th></tr></thead><tbody>%s</tbody></table></main>') % (
@@ -1723,6 +1951,69 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
                "document.getElementById('pairs').innerHTML=out}"
                "document.querySelectorAll('.bg button').forEach(function(x){x.addEventListener('click',function(){x.textContent=x.textContent=='1'?'0':'1';x.className=x.textContent=='1'?'o':'z';x.setAttribute('aria-label','row '+(+x.dataset.r+1)+', column '+(+x.dataset.c+1)+': '+x.textContent);upd()})});upd();</script>")
     site.page("learn/index.html", "What is a covering array? Learn to read the table", "What a covering array is, why it matters for testing, and how to read the covering array table.", learn, "Learn", None, lscript)
+
+    # How entries are verified (worked examples; one section per verification route)
+    h0v = lambda p: site.href(2, p)
+    vroutes = [("cphf", "Covering perfect hash families", 270, True), ("cyclo", "Cyclotomy, by symmetry", 140, False),
+               ("product", "Products of two arrays", 91, False), ("powercz", "Power construction (Colbourn and Zhou)", 50, False),
+               ("fuse", "Fused and Bush orthogonal arrays", 35, False), ("sms", "Shokri, Moura and Stevens", 19, False),
+               ("repcheck", "Column replacement", 10, False), ("small", "Zero sum, Roux doubling, weight classes", 8, False),
+               ("derived", "Derived sizes", 0, False), ("bounds", "Lower bounds", 0, False)]
+    rcards = "".join(('<a href="#%s" data-r="%s"><span class=n>%s</span><b>%s</b><i>see the example</i></a>' % (k, k, format(c, ","), E(n))) if live else
+                     ('<span class="rt soon"><b>%s</b><i>%sexample coming</i></span>' % (E(n), ("%s entries, " % format(c, ",")) if c else ""))
+                     for k, n, c, live in vroutes)
+    vbody = ('<div class="pageh vintro"><div class=in><div><p class=crumb><a href="%s">Learn</a></p><h1>How entries are verified</h1>'
+             '<p>Most verified sizes are checked the plain way: every set of t columns of the array is read, and every combination of symbols has to be there. '
+             'Some arrays are too large for that, or are built by a construction the table can check more directly. Pick a way below to see it on a small example you can follow by hand, '
+             'checked by the same programs the table runs.</p></div></div></div>'
+             '<main id=main class=vfi>'
+             '<nav class=routes id=routes aria-label="How entries are verified"><span class=rt><span class=n>3,315</span><b>Every column set checked</b><i>the plain way, including large arrays kept in public deposits</i></span>%s</nav>'
+             '<section class=vpanel id=cphf data-panel=cphf hidden>'
+             '<div class=vbar><a class=vback href="#" data-close>&larr; Back</a><h2>Covering perfect hash families</h2><span class=cnt>270 verified entries</span></div>'
+             '<div class=vgrid><div>'
+             '<p>The table does not check these covering arrays directly. It checks a much smaller object, a covering perfect hash family, and a theorem turns that into the array.</p>'
+             '<div class=thm><b>The theorem.</b> A covering perfect hash family CPHF(n; k, q, t), with q a prime power, is a grid of n rows and k columns whose entries are vectors of length t with entries 0 to q&minus;1. '
+             'For every set of t columns, some row must hold linearly independent vectors in those columns. '
+             'Sherwood, Martirosyan and Colbourn (<a href="https://doi.org/10.1002/jcd.20067">2006</a>) showed it gives a covering array CA(n(q<sup>t</sup>&minus;1)+1; t, k, q): '
+             'the all-zero run, plus a run for every row and every nonzero vector &beta;, where each column holds &beta; &middot; (that column\'s vector), mod q.</div>'
+             '<h3>Why it works</h3>'
+             '<p>Take two columns with independent vectors u and w, and any pair of symbols (a, b) we want to see there. The equations &beta; &middot; u = a and &beta; &middot; w = b have exactly one solution &beta;, '
+             'because u and w are independent. For (0, 0) that is &beta; = 0, the all-zero run. For any other pair it is a nonzero &beta;, which is one of the runs. So every pair of symbols appears.</p></div>'
+             '<div class=try><h3>Try it: q = 3, t = 2, one row, four columns</h3>'
+             '<p>Two vectors are independent when neither is a multiple of the other. Tap a vector to change it.</p>'
+             '<div class=trow><div><div class=vecs id=vecs></div><ul class=pairs2 id=vpairs aria-live=polite></ul><div class=verdict id=vverdict></div></div>'
+             '<div class=arrg id=varr aria-label="The covering array the family gives"></div></div></div></div>'
+             '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runcphf>Copy</button></div>'
+             '<p>In a copy of the repository (<code>git clone %s</code>), from its top folder. Each vector is written as one number, 3a + b for (a, b), so (0,1), (1,0), (1,1), (1,2) are 1 3 4 5.</p>'
+             '<pre class=out id=runcphf>cc -O3 -pthread -o ca_verify ca_verify.c\ncc -O3 -o cphfcheck tools/cphf/cphfcheck.c -lm\n\nprintf \'1 3 4 5\\n\' &gt; toy.txt\n./cphfcheck toy.txt 2 3 full\n./cphfcheck toy.txt 2 3 expand toy_ca.txt\n./ca_verify toy_ca.txt 2 3\n\nprintf \'1 3 4 2\\n\' &gt; bad.txt\n./cphfcheck bad.txt 2 3 full</pre>'
+             '<p class=fine>The last vector of bad.txt is 2, which is (0,2), twice (0,1).</p></div>'
+             '<div><h3>What it prints</h3>'
+             '<div class=out>CPHF candidate: n=1 k=4 q=3 t=2 mode=full\nchecked 6 t-sets, uncovered 0\n<span class=c>RESULT: CPHF(1; 4, 3, 2) - gives CA(9; 2, 4, 3)</span>\nwrote CA(9; 2, 4, 3)\nread 9 rows x 4 columns over v=3 (t=2, 4 threads)\nchecked 6 column sets in 0.00 s (avx2, one-hot lanes)\n<span class=c>VERIFIED: CA(N=9; t=2, k=4, v=3) - all 6 column sets fully cover all 9 tuples</span>\nCPHF candidate: n=1 k=4 q=3 t=2 mode=full\nchecked 6 t-sets, <span class=x>uncovered 1</span>\n<span class=x>first uncovered: 0 3</span></div>'
+             '<p class=fine>toy_ca.txt holds the same 9 runs as the array above. The thread count and the "avx2" note depend on your computer.</p></div>'
+             '<div><h3>In the table</h3>'
+             '<p>Each of these entries keeps its family as a certificate, checked exactly over every set of t columns after the merge. The array is rebuilt from the family when needed, and its SHA-256 is recorded in the row. '
+             'For example, <a href="%s">CA(2663; 5, 121, 3)</a>:</p>'
+             '<div class=facts><div><b>11</b><span>rows in the family</span></div><div><b>2,663</b><span>rows in the array it gives</span></div><div><b>198,792,594</b><span>sets of 5 columns, all accounted for</span></div></div>'
+             '<p class=fine>Its family also has a cyclic symmetry, so only 8,214,570 of those sets had to be checked directly, and the symmetry covers the rest. How to rebuild and recheck any family: <a href="%s/blob/main/tools/cphf/README.md">tools/cphf/README.md</a>.</p></div></div>'
+             '</section></main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL)
+    vscript = r"""<script>(function(){function show(){var h=location.hash.slice(1),any=false;document.querySelectorAll('.vpanel').forEach(function(p){var on=p.dataset.panel===h;p.hidden=!on;if(on)any=true});
+document.getElementById('routes').hidden=any}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}})});window.addEventListener('hashchange',show);document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'',location.pathname+location.search);show();document.getElementById('routes').scrollIntoView()})});show()})();
+(function(){var q=3,V=[[0,1],[1,0],[1,1],[1,2]],P=[];for(var a=0;a<q;a++)for(var b=0;b<q;b++)if(a||b)P.push([a,b]);
+function dep(u,w){return (u[0]*w[1]-u[1]*w[0])%q===0}
+function zero(u){return !u[0]&&!u[1]}
+function draw(){var h='';V.forEach(function(v,i){h+='<div class=vc><span>column '+i+'</span><button type=button data-i='+i+(zero(v)?' class=bad':'')+' aria-label="column '+i+' vector, tap to change">('+v[0]+','+v[1]+')</button></div>'});
+document.getElementById('vecs').innerHTML=h;
+var rows=[[0,0,0,0]],lab=['0'];P.forEach(function(be){rows.push(V.map(function(v){return (be[0]*v[0]+be[1]*v[1])%q}));lab.push('('+be[0]+','+be[1]+')')});
+var g='<div class=hd>&beta;</div>';for(var c=0;c<4;c++)g+='<div class=hd>col&nbsp;'+c+'</div>';
+rows.forEach(function(r,i){g+='<div class=b>'+lab[i]+'</div>';r.forEach(function(x){g+='<div class=s'+x+'>'+x+'</div>'})});document.getElementById('varr').innerHTML=g;
+var ph='',bad=0;for(var i=0;i<4;i++)for(var j=i+1;j<4;j++){var s={};rows.forEach(function(r){s[r[i]+','+r[j]]=1});var n=Object.keys(s).length,ind=!dep(V[i],V[j]);if(!ind)bad++;
+ph+='<li>columns '+i+' and '+j+': '+(ind?'<span class=ok>independent</span>':'<span class=no>not independent</span>')+', '+n+' of 9 pairs seen</li>'}
+document.getElementById('vpairs').innerHTML=ph;var vd=document.getElementById('vverdict');
+vd.className='verdict '+(bad?'no':'ok');vd.textContent=bad?'Not a CPHF: the array misses some pairs':'A CPHF, so the 9 runs are a CA(9; 2, 4, 3)';
+document.querySelectorAll('#vecs button').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i,v=V[i],n=v[0]*q+v[1];n=(n+1)%9;V[i]=[Math.floor(n/q),n%q];draw()})})}
+draw()})()</script>"""
+    site.page("learn/verified/index.html", "How entries are verified: worked examples", "How the covering array table verifies entries that are not checked column set by column set, each shown on a small worked example.", vbody, "Learn", None, vscript)
 
     def ftile(fmt, name, url, what):
         return '<a class=ftl href="%s"><span class=fmt>%s</span><b>%s</b><span>%s</span></a>' % (url, fmt, name, what)
