@@ -344,7 +344,7 @@ table.lg,.cl,.doc table{display:block;overflow-x:auto;white-space:normal}
 .runh h3{margin:0}
 .copy{font:600 .82rem system-ui;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .copy:hover{border-color:#5fa77d}
-pre.out{overflow-x:auto;white-space:pre}
+pre.out{white-space:pre-wrap;word-break:break-all}
 .out{background:#1d1d1f;color:#e8e8e3;border-radius:10px;padding:14px 18px;font:.8rem/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:0 0 10px}
 .out .c{color:#9fcdb0}.out .x{color:#ff8a80}
 .vfoot p{line-height:1.6;margin:0 0 8px}
@@ -366,6 +366,20 @@ pre.out{overflow-x:auto;white-space:pre}
 .steps .exp code{color:var(--fg);word-break:break-all}
 .chk.one{grid-template-columns:1fr}
 .chk .intro{max-width:60rem}
+
+.cyc{display:inline-grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px}
+.cyc div{width:16px;height:16px;background:#fff}
+.cyc .x1{background:#1f6b45}.cyc .x0{background:#fff}
+.cyc .hd{background:var(--bg);font:600 9px ui-monospace,Menlo,monospace;color:var(--mute);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cyc .hd.sel{background:var(--acc);color:#fff}.cyc .hd.rep{background:#c98a00;color:#fff}
+.cyc .x1.sel{background:#1f4e8c}.cyc .x0.sel{background:#cfe0f5}
+.cyc .x1.rep{background:#9a6a00}.cyc .x0.rep{background:#f7e3b5}
+.pchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.pchips button{font:600 .9rem system-ui;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.pchips button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg)}
+.cstat{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0}
+.cstat b{display:block;font-size:1.35rem;line-height:1.1}.cstat span{font-size:.8rem;color:var(--mute)}
+.cpick{font-size:.9rem;line-height:1.7;margin-top:8px}
 """.replace("@SERIF@", SERIF)
 
 
@@ -1954,7 +1968,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
 
     # How entries are verified (worked examples; one section per verification route)
     h0v = lambda p: site.href(2, p)
-    vroutes = [("cphf", "Covering perfect hash families", 270, True), ("cyclo", "Cyclotomy, by symmetry", 140, False),
+    vroutes = [("cphf", "Covering perfect hash families", 270, True), ("cyclo", "Cyclotomy, by symmetry", 140, True),
                ("product", "Products of two arrays", 91, False), ("powercz", "Power construction (Colbourn and Zhou)", 50, False),
                ("fuse", "Fused and Bush orthogonal arrays", 35, False), ("sms", "Shokri, Moura and Stevens", 19, False),
                ("repcheck", "Column replacement", 10, False), ("small", "Zero sum, Roux doubling, weight classes", 8, False),
@@ -1995,8 +2009,49 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              'For example, <a href="%s">CA(2663; 5, 121, 3)</a>:</p>'
              '<div class=facts><div><b>11</b><span>rows in the family</span></div><div><b>2,663</b><span>rows in the array it gives</span></div><div><b>198,792,594</b><span>sets of 5 columns, all accounted for</span></div></div>'
              '<p class=fine>Its family also has a cyclic symmetry, so only 8,214,570 of those sets had to be checked directly, and the symmetry covers the rest. How to rebuild and recheck any family: <a href="%s/blob/main/tools/cphf/README.md">tools/cphf/README.md</a>.</p></div></div>'
-             '</section></main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL)
-    vscript = r"""<script>(function(){function show(){var h=location.hash.slice(1),any=false;document.querySelectorAll('.vpanel').forEach(function(p){var on=p.dataset.panel===h;p.hidden=!on;if(on)any=true});
+             '</section>'
+             '<section class=vpanel id=cyclo data-panel=cyclo hidden>'
+             '<div class=vbar><a class=vback href="#" data-close>&larr; Back</a><h2>Cyclotomy, checked by its symmetry</h2><span class=cnt>140 verified entries</span></div>'
+             '<div class=vgrid><div>'
+             '<p>A cyclotomic array is built from a prime p. Whether it has strength t is not a theorem for a given p. It has to be computed. The table computes it exactly, but it uses the array\'s own symmetry to check far fewer column sets.</p>'
+             '<div class=thm><b>The array.</b> Pick a prime p, a number of symbols v that divides p&minus;1, and a primitive root g mod p, so every nonzero x mod p is g<sup>e</sup> for one e. '
+             'Row r, column c holds e mod v, where c &minus; r = g<sup>e</sup>, and 0 where c = r (Colbourn, <a href="https://doi.org/10.1007/s10623-009-9333-8">2010</a>). '
+             'With v = 2 that is 1 where c &minus; r is a non-square mod p and 0 where it is a square.</div>'
+             '<h3>Why fewer sets are enough</h3>'
+             '<p>Moving every row and every column along by one, so r becomes r + 1 and c becomes c + 1, leaves c &minus; r unchanged, so the array maps onto itself with its rows in a new order. '
+             'Multiplying rows and columns by a square a does the same, because a(c &minus; r) has the same symbol as c &minus; r. A set of columns and its image under these moves show exactly the same combinations. '
+             'Every set can be moved to one that contains column 0 and either column 1 or column g, so only those sets need checking.</p></div>'
+             '<div class=try><h3>Try it: v = 2, strength 3</h3>'
+             '<p>Pick a prime. Then tap three column numbers to choose a set: it is shown in blue, and the set it moves to, containing column 0 and 1 or g, in gold.</p>'
+             '<div class=pchips id=cp></div><div class=cstat id=cst></div><div id=cgrid></div><div class=cpick id=cpk aria-live=polite></div></div></div>'
+             '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runcyc>Copy</button></div>'
+             '<p>In a copy of the repository, from its top folder. The certificate for p = 19 is a few lines of JSON. The same certificate with p = 13 fails.</p>'
+             '<pre class=out id=runcyc>cat &gt; c19.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "cyclo-1",\n "t": 3, "v": 2, "p": 19, "g": 2, "form": "plain",\n "expected": {"N": 19, "k": 19,\n  "array_sha256": "e47e4c6d8a68adf49d43c6a078c9cdf64eacb7b2abd37b6c3ee455f993e679a9"}}\nEOF\npython3 tools/construction_cert.py c19.json\n\ncat &gt; c13.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "cyclo-1",\n "t": 3, "v": 2, "p": 13, "g": 2, "form": "plain",\n "expected": {"N": 13, "k": 13,\n  "array_sha256": "64bf8345d86f971d7f6b7dc507e37aaceec9e5a889d8773c0e7aa409561ff171"}}\nEOF\npython3 tools/construction_cert.py c13.json</pre></div>'
+             '<div><h3>What it prints</h3>'
+             '<div class=out>certificate c19.json: cyclo-1, t = 3, v = 2, p = 19, g = 2, plain form, 19 columns of 19\npass [cyclo_params]\npass [cyclo_symmetry]\npass [cyclo_coverage]\n...\nN = 19  k = 19  t = 3  v = 2  sha256 = e47e4c6d...\n<span class=c>CERTIFICATE VALID</span>\n\ncertificate c13.json: cyclo-1, t = 3, v = 2, p = 13, g = 2, plain form, 13 columns of 13\npass [cyclo_params]\npass [cyclo_symmetry]\n<span class=x>FAIL [cyclo_coverage] columns 0 and 1 (in check order): missing: columns (0,1,7) tuple (1,1,1)\nFAIL [cyclo_coverage] columns 0 and 2 (in check order): missing: columns (0,2,11) tuple (1,1,1)</span>\n...\n<span class=x>CERTIFICATE REJECTED: 2 failure(s) in cyclo_coverage</span></div>'
+             '<p class=fine>Shortened: the ... stand for the checks of the symbols, the size and the hash, which pass in both runs, and the hash of the certificate file itself.</p></div>'
+             '<div><h3>In the table</h3>'
+             '<p>Ulrike Gr&ouml;mping\'s <a href="%s">CA(24172; 4, 6043, 6)</a> stacks four shifted copies of the cyclotomic array for p = 6043. It was checked this way. Every set of 4 columns can be moved to one containing column 0 and one of g<sup>0</sup> to g<sup>5</sup>, so:</p>'
+             '<div class=facts><div><b>55,509,568,044,910</b><span>sets of 4 columns</span></div><div><b>109,372,340</b><span>checked directly</span></div></div>'
+             '<p class=fine>About one set in 500,000. Each of the 140 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. The proof in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, section cyclo-1.</p></div></div>'
+             '</section>'
+             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL)
+    vscript = r"""<script>(function(){var P=[7,11,13,19,23],cur=19,sel=[];function prim(p){for(var g=2;g<p;g++){var s={},x=1;for(var i=1;i<p;i++){x=x*g%p;s[x]=1}if(Object.keys(s).length==p-1)return g}}
+function C(n,k){if(k<0||k>n)return 0;var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
+function build(p){var g=prim(p),lg={},x=1;for(var i=0;i<p-1;i++){lg[x]=i;x=x*g%p}var A=[];for(var r=0;r<p;r++){var row=[];for(var c=0;c<p;c++)row.push(c==r?0:lg[((c-r)%p+p)%p]%2);A.push(row)}return {A:A,g:g,lg:lg}}
+function cov(A,S){var s={};A.forEach(function(r){s[S.map(function(c){return r[c]}).join('')]=1});return Object.keys(s).length}
+function rep(p,b,S){var s1=S[0],d=((S[1]-s1)%p+p)%p,e=b.lg[d],inv=function(x){var r=1,e2=p-2,bb=x%p;while(e2){if(e2&1)r=r*bb%p;bb=bb*bb%p;e2>>=1}return r};var a=(e%2==0)?inv(d):b.g*inv(d)%p;return S.map(function(x){return a*((x-s1)%p+p)%p%p}).sort(function(u,v){return u-v})}
+function draw(){var b=build(cur),A=b.A,p=cur,bad=0;for(var i=0;i<p;i++)for(var j=i+1;j<p;j++)for(var k=j+1;k<p;k++)if(cov(A,[i,j,k])<8)bad++;
+document.getElementById('cp').innerHTML=P.map(function(q){return '<button type=button data-p='+q+' aria-pressed='+(q==cur)+'>p = '+q+'</button>'}).join('');
+document.querySelectorAll('#cp button').forEach(function(x){x.addEventListener('click',function(){cur=+x.dataset.p;sel=[];draw()})});
+var red=C(p-2,1)+C(p-3,1);document.getElementById('cst').innerHTML='<div><b>'+C(p,3).toLocaleString()+'</b><span>sets of 3 columns</span></div><div><b>'+red+'</b><span>checked using the symmetry</span></div><div><b class='+(bad?'"no" style="color:#b3261e"':'"ok" style="color:var(--ver)"')+'>'+(bad?bad+' uncovered':'none uncovered')+'</b><span>'+(bad?'not strength 3':'a CA('+p+'; 3, '+p+', 2)')+'</span></div>';
+var R=sel.length==3?rep(p,b,sel.slice().sort(function(u,v){return u-v})):[];
+var h='<div class=cyc style="grid-template-columns:repeat('+p+',16px)">';for(var c=0;c<p;c++)h+='<div class="hd'+(sel.indexOf(c)>=0?' sel':R.indexOf(c)>=0?' rep':'')+'" data-c='+c+' role=button tabindex=0 aria-label="column '+c+'">'+c+'</div>';
+A.forEach(function(r){r.forEach(function(x,c){h+='<div class="x'+x+(sel.indexOf(c)>=0?' sel':R.indexOf(c)>=0?' rep':'')+'"></div>'})});h+='</div>';document.getElementById('cgrid').innerHTML=h;
+document.querySelectorAll('#cgrid .hd').forEach(function(x){function t(){var c=+x.dataset.c,i=sel.indexOf(c);if(i>=0)sel.splice(i,1);else{if(sel.length==3)sel=[];sel.push(c)}draw()}x.addEventListener('click',t);x.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}})});
+var pk=document.getElementById('cpk');if(sel.length<3){pk.textContent=sel.length?'Columns '+sel.join(', ')+' chosen. Tap '+(3-sel.length)+' more.':'Dark cells are 1, white are 0. Column g = '+b.g+' here.'}else{var S=sel.slice().sort(function(u,v){return u-v}),n1=cov(A,S),n2=cov(A,R);pk.innerHTML='Columns '+S.join(', ')+' show <b>'+n1+' of 8</b> combinations. They move to columns '+R.join(', ')+', which show <b>'+n2+' of 8</b>, the same answer, and contain 0 and '+(R.indexOf(1)>=0?'1':'g = '+b.g)+'.'}}
+draw()})();
+(function(){function show(){var h=location.hash.slice(1),any=false;document.querySelectorAll('.vpanel').forEach(function(p){var on=p.dataset.panel===h;p.hidden=!on;if(on)any=true});
 document.getElementById('routes').hidden=any}
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}})});window.addEventListener('hashchange',show);document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'',location.pathname+location.search);show();document.getElementById('routes').scrollIntoView()})});show()})();
 (function(){var q=3,V=[[0,1],[1,0],[1,1],[1,2]],P=[];for(var a=0;a<q;a++)for(var b=0;b<q;b++)if(a||b)P.push([a,b]);
