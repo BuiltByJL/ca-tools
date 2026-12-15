@@ -328,7 +328,7 @@ table.lg,.cl,.doc table{display:block;overflow-x:auto;white-space:normal}
 .try{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .try p{color:var(--mute);font-size:.93rem}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
-@media (max-width:900px){.trow{grid-template-columns:1fr}}
+@media (max-width:600px){.trow{grid-template-columns:1fr}}
 .vecs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
 .vecs .vc{text-align:center}
 .vecs .vc span{display:block;font-size:.72rem;color:var(--mute);margin-bottom:3px}
@@ -394,7 +394,7 @@ pre.out{white-space:pre-wrap;word-break:break-all}
 .prow{display:flex;gap:40px;align-items:flex-start}
 .prow>div{flex:1 1 0;min-width:0}
 .zg,.pgrid,.cyc{display:grid !important;width:max-content;max-width:100%}
-@media (max-width:900px){.prow{flex-direction:column;gap:18px}.prow>div{width:100%;flex:none !important}}
+@media (max-width:820px){.prow{flex-direction:column;gap:18px}.prow>div{width:100%;flex:none !important}}
 .prow h4{font-size:.85rem;margin:0 0 6px;color:var(--mute);font-weight:600}
 .pnote{font-size:.9rem;margin-top:10px}
 
@@ -2116,7 +2116,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<p class=fine>Each of the 50 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. The proof in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, section Power CZ.</p></div></div>'
              '</section>'
              '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL, h0v(ref_path("power-cz2012")), h0v(cons_path["smolen-2026-11-powercz729/CA_184_4_729_2.cert.json"]), REPO_URL)
-    vscript = r"""<script>window.vfit=function(el,cols,lab,mx){if(!el)return;var box=el.parentNode,w=box.clientWidth,lw=0;if(lab){var t=el.querySelector('.lab,.hd');lw=lab?Math.max(40,(el.querySelector('.lab')||{offsetWidth:56}).offsetWidth||56):0}var gap=parseFloat(getComputedStyle(el).columnGap)||2,c=Math.floor((w-lw-gap*cols)/cols);c=Math.max(12,Math.min(mx||52,c));el.style.gridTemplateColumns=(lab?'auto ':'')+'repeat('+cols+','+c+'px)';el.style.setProperty('--c',Math.round(Math.min(c,44)*.92)+'px')};
+    vscript = r"""<script>window.vfit=function(el,cols,lab,mx){if(!el)return;var box=el.parentNode,w=box.clientWidth;if(!w)return;var lw=0;if(lab){var t=el.querySelector('.lab,.hd');lw=lab?Math.max(40,(el.querySelector('.lab')||{offsetWidth:56}).offsetWidth||56):0}var gap=parseFloat(getComputedStyle(el).columnGap)||2,c=Math.floor((w-lw-gap*cols)/cols);c=Math.max(12,Math.min(mx||52,c));el.style.gridTemplateColumns=(lab?'auto ':'')+'repeat('+cols+','+c+'px)';el.style.setProperty('--c',Math.round(Math.min(c,44)*.92)+'px')};
 (function(){var cols=[];for(var a=0;a<3;a++)for(var b=0;b<3;b++)cols.push([a,b]);var Q=[[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],[[1,0,0],[0,1,0],[0,0,1]]],both=true,sel=[];
 function H(){var r=[cols.map(function(c){return c[0]%3})];if(both)r.push(cols.map(function(c){return (c[0]+c[1])%3}));return r}
 function draw(){var h=H(),A=[];h.forEach(function(row,i){Q[i].forEach(function(q,j){A.push([i,j,row.map(function(x){return q[x]})])})});
@@ -2170,7 +2170,7 @@ document.querySelectorAll('#cgrid .hd').forEach(function(x){function t(){var c=+
 var pk=document.getElementById('cpk');if(sel.length<3){pk.textContent=sel.length?'Columns '+sel.join(', ')+' chosen. Tap '+(3-sel.length)+' more.':'Dark cells are 1, white are 0. Column g = '+b.g+' here.'}else{var S=sel.slice().sort(function(u,v){return u-v}),n1=cov(A,S),n2=cov(A,R);pk.innerHTML='Columns '+S.join(', ')+' show <b>'+n1+' of 8</b> combinations. They move to columns '+R.join(', ')+', which show <b>'+n2+' of 8</b>, the same answer, and contain 0 and '+(R.indexOf(1)>=0?'1':'g = '+b.g)+'.'}}
 draw();window.addEventListener('resize',draw)})();
 (function(){function show(){var h=location.hash.slice(1),any=false;document.querySelectorAll('.vpanel').forEach(function(p){var on=p.dataset.panel===h;p.hidden=!on;if(on)any=true});
-document.getElementById('routes').hidden=any}
+document.getElementById('routes').hidden=any;if(any)setTimeout(function(){window.dispatchEvent(new Event('resize'))},0)}
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}})});window.addEventListener('hashchange',show);document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'',location.pathname+location.search);show();document.getElementById('routes').scrollIntoView()})});show()})();
 (function(){var q=3,V=[[0,1],[1,0],[1,1],[1,2]],P=[];for(var a=0;a<q;a++)for(var b=0;b<q;b++)if(a||b)P.push([a,b]);
 function dep(u,w){return (u[0]*w[1]-u[1]*w[0])%q===0}
