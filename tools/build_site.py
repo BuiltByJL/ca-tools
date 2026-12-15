@@ -393,7 +393,18 @@ pre.out{white-space:pre-wrap;word-break:break-all}
 .pgrid .gone{opacity:.25;text-decoration:line-through}
 .prow{display:flex;gap:40px;align-items:flex-start}
 .prow>div{flex:1 1 0;min-width:0}
-.zg,.pgrid,.cyc{display:grid !important;width:max-content;max-width:100%}
+.zg,.pgrid,.cyc,.fgr{display:grid !important;width:max-content;max-width:100%}
+.fgr{gap:2px;font:600 .85rem ui-monospace,Menlo,monospace}
+.fgr div{min-width:0;height:var(--c,40px);font-size:calc(var(--c,40px)*.42);display:flex;align-items:center;justify-content:center;border-radius:4px;background:#f2f2ee}
+.fgr .s1{background:#cfe0f5}.fgr .s2{background:#9fcdb0}
+.fgr .hd{background:none;color:var(--mute);font-size:.8rem}
+.fgr .lab{background:none;color:var(--mute);font-size:.78rem;justify-content:flex-start;padding-right:8px;white-space:nowrap}
+.fgr .row{cursor:pointer}
+.fgr .zr{box-shadow:inset 0 0 0 2px #c98a00}.fgr .lab.zr,.fgr .lab.rr{box-shadow:none;font-weight:700;color:var(--fg)}
+.fgr .rr{box-shadow:inset 0 0 0 2px var(--acc)}
+.fgr .gone{opacity:.25;text-decoration:line-through}
+.fgr .chg{box-shadow:inset 0 -3px 0 #b3261e}
+.fkey{font-size:.82rem;color:var(--mute);margin:2px 0 10px}.fkey i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
 @media (max-width:820px){.prow{flex-direction:column;gap:18px}.prow>div{width:100%;flex:none !important}}
 .prow h4{font-size:.85rem;margin:0 0 6px;color:var(--mute);font-weight:600}
 .pnote{font-size:.9rem;margin-top:10px}
@@ -2010,7 +2021,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
     h0v = lambda p: site.href(2, p)
     vroutes = [("cphf", "Covering perfect hash families", 270, True), ("cyclo", "Cyclotomy, by symmetry", 140, True),
                ("product", "Products of two arrays", 91, True), ("powercz", "Power construction (Colbourn and Zhou)", 50, True),
-               ("fuse", "Fused and Bush orthogonal arrays", 35, False), ("sms", "Shokri, Moura and Stevens", 19, False),
+               ("fuse", "Fused and Bush orthogonal arrays", 35, True), ("sms", "Shokri, Moura and Stevens", 19, False),
                ("repcheck", "Column replacement", 10, False), ("small", "Zero sum, Roux doubling, weight classes", 8, False),
                ("derived", "Derived sizes", 0, False), ("bounds", "Lower bounds", 0, False)]
     rcards = "".join(('<a href="#%s" data-r="%s"><span class=n>%s</span><b>%s</b><i>see the example</i></a>' % (k, k, format(c, ","), E(n))) if live else
@@ -2126,7 +2137,33 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<div class=facts><div><b>11,671,285,626</b><span>sets of 4 columns in the array</span></div><div><b>184</b><span>rows from 9 blocks</span></div><div><b>under a second</b><span>to check the certificate</span></div></div>'
              '<p class=fine>Each of the 50 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. The proof in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, section Power CZ.</p></div></div>'
              '</section>'
-             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL, h0v(ref_path("power-cz2012")), h0v(cons_path["smolen-2026-11-powercz729/CA_184_4_729_2.cert.json"]), REPO_URL)
+             '<section class=vpanel id=fuse data-panel=fuse hidden>'
+             '<div class=vbar><a class=vback href="#" data-close>&larr; Back</a><h2>Fused and Bush orthogonal arrays</h2><span class=cnt>35 verified entries</span></div>'
+             '<div class=vgrid><div>'
+             '<p>These arrays start from an orthogonal array of Bush, built from polynomials over a finite field, where every tuple of symbols appears in exactly one row. Fusing a symbol then gives up one symbol to save two rows, and it can be repeated. The table checks that the field is a field and that the sizes fit the theorems, then builds the array and compares its hash. It never reads the sets of columns of the large array.</p>'
+             '<div class=thm><b>The theorems.</b> Bush (<a href="%s">1952</a>): for a prime power q, t &le; q and t &le; k &le; q+1, take one row for each polynomial f = a<sub>0</sub> + a<sub>1</sub>x + &hellip; + a<sub>t&minus;1</sub>x<sup>t&minus;1</sup> over the field with q elements. Column x holds f(x), and when k = q+1 one more column holds a<sub>t&minus;1</sub>. The first k columns are an orthogonal array OA(q<sup>t</sup>; t, k, q), which is also a covering array. '
+             '<br><br>Colbourn, K&eacute;ri, Rivas Soriano and Schlage-Puchta (<a href="%s">2010</a>, Lemma 3.1): let A be a CA(N; t, k, v+1) with t &ge; 2, and pick two different rows z and r. In each column swap the symbol of row z with v, so row z reads v everywhere. Delete rows z and r, and in every other row replace a v by the entry of row r in that column, or by 0 if that entry is v. The result is a CA(N&minus;2; t, k, v).</div>'
+             '<h3>Why it works</h3>'
+             '<p>For Bush, t columns fix t values of a polynomial of degree below t, and exactly one such polynomial takes any t given values at t points. The same holds when the last column, the top coefficient, is one of the t. '
+             'For fusing, take t columns and a tuple with no v in it. Some row shows it, and it is not row z, which is all v. If that row is not row r, it has no v in these columns, so nothing in it changes. If it is row r, take the row showing the same tuple with v in place of its first symbol. That row is not z or r, and the replacement puts row r\'s first symbol back, so it shows the tuple now. This is where t &ge; 2 is needed.</p></div>'
+             '<div class=try><h3>Example: OA(9; 2, 4, 3) over GF(3), fused to a CA(7; 2, 4, 2)</h3>'
+             '<p>The nine rows are the polynomials a<sub>0</sub> + a<sub>1</sub>x. Columns 0, 1 and 2 hold the values at x = 0, 1, 2 and column 3 holds a<sub>1</sub>. Symbol 2 is fused away. Tap a row of the first array to make it row r, and the row r before it becomes row z. Any two rows work. Skip the swap to see what goes wrong without it.</p>'
+             '<div class=zchips id=fc></div>'
+             '<div class=fkey><i style="box-shadow:inset 0 0 0 2px #c98a00"></i>row z<i style="box-shadow:inset 0 0 0 2px var(--acc)"></i>row r<i style="box-shadow:inset 0 -3px 0 #b3261e"></i>changed</div>'
+             '<div class=prow><div><h4>The Bush array</h4><div class=fgr id=fa></div></div><div><h4 id=fbh>After the swap</h4><div class=fgr id=fb></div></div><div><h4>The fused array</h4><div class=fgr id=fr></div></div></div>'
+             '<div class=pnote id=fn aria-live=polite></div></div></div>'
+             '<div class=vfoot><div><div class=runh><h3>Commands to check it</h3></div>'
+             '<p>In a copy of the repository, from its top folder. The certificate names only the field, the sizes and rows z and r, and the checker builds the rest. The second run gives the same row twice, which the lemma does not allow.</p>'
+             '<pre class="code out" id=runfuse>cat &gt; fuse.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "fuse-1", "t": 2, "v": 2,\n "input": {"bush": {"field": {"q": 3, "p": 3, "m": 1}, "k": 4}},\n "rows": [0, 1],\n "expected": {"N": 7, "k": 4,\n  "array_sha256": "0bfd727bbd822aee65309da6661148a1efac64a8fb8bfc62343fdd62d119495b"}}\nEOF\npython3 tools/construction_cert.py fuse.json --write fuse.txt\n./ca_verify fuse.txt 2 2\n\nsed \'s/"rows": \\[0, 1\\]/"rows": [3, 3]/\' fuse.json &gt; bad.json\npython3 tools/construction_cert.py bad.json</pre></div>'
+             '<div><h3>What they print</h3>'
+             '<div class=out>...\n<span class=c>pass [bush]</span>\n<span class=c>pass [fuse_strength]</span>\n<span class=c>pass [fuse_rows]</span>\n...\n<span class=c>CERTIFICATE VALID</span>\n<span class=c>VERIFIED: CA(N=7; t=2, k=4, v=2) - all 6 column sets fully cover all 4 tuples</span>\n\n...\n<span class=x>FAIL [fuse_rows] rows [3, 3] are not two distinct rows of the input of every fuse (9 rows at the last)</span>\n...\n<span class=x>CERTIFICATE REJECTED: 2 failure(s) in assembly, fuse_rows</span></div>'
+             '<p class=fine>Shortened: the ... stand for the other checks and the lines that name the certificate. With rows [0, 1] the fused array is rows 0 0 0 0, 1 1 0 1, 1 0 1 1, 0 1 1 1, 1 0 1 0, 1 1 0 0 and 0 1 1 0, the same as the example above with z = 0 and r = 1.</p></div>'
+             '<div><h3>In the table</h3>'
+             '<p>Christopher Smolen\'s <a href="%s">CA(707271; 4, 30, 24)</a> matches the size Colbourn\'s table gives for this construction, now with the array itself checked. It is the Bush OA(29<sup>4</sup>; 4, 30, 29) fused five times, from 29 symbols down to 24, two rows each time.</p>'
+             '<div class=facts><div><b>707,281 &minus; 10</b><span>rows, Bush array less five fuses</span></div><div><b>27,405</b><span>sets of 4 columns, 331,776 tuples each</span></div><div><b>about 13 seconds</b><span>to rebuild and check from the certificate</span></div></div>'
+             '<p class=fine>Each of the 35 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. Eight are Bush arrays on their own, with no fuse. The proofs in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, section fuse-1.</p></div></div>'
+             '</section>'
+             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL, h0v(ref_path("power-cz2012")), h0v(cons_path["smolen-2026-11-powercz729/CA_184_4_729_2.cert.json"]), REPO_URL, h0v(ref_path("oa-bush1952")), h0v(ref_path("fuse-ckrs2010")), h0v(cons_path["smolen-2026-11-bush-fuse-1/CA_707271_4_30_24.cert.json"]), REPO_URL)
     vscript = r"""<script>window.vfit=function(el,cols,lab,mx){if(!el)return;var box=el.parentNode,w=box.clientWidth;if(!w)return;var lw=0;if(lab){var t=el.querySelector('.lab,.hd');lw=lab?Math.max(40,(el.querySelector('.lab')||{offsetWidth:56}).offsetWidth||56):0}var gap=parseFloat(getComputedStyle(el).columnGap)||2,c=Math.floor((w-lw-gap*cols)/cols);c=Math.max(12,Math.min(mx||52,c));el.style.gridTemplateColumns=(lab?'auto ':'')+'repeat('+cols+','+c+'px)';el.style.setProperty('--c',Math.round(Math.min(c,44)*.92)+'px')};
 (function(){var cols=[];for(var a=0;a<3;a++)for(var b=0;b<3;b++)cols.push([a,b]);var Q=[[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],[[1,0,0],[0,1,0],[0,0,1]]],both=true,sel=[];
 function H(){var r=[cols.map(function(c){return c[0]%3})];if(both)r.push(cols.map(function(c){return (c[0]+c[1])%3}));return r}
@@ -2179,6 +2216,24 @@ var h='<div class=cyc>';for(var c=0;c<p;c++)h+='<div class="hd'+(sel.indexOf(c)>
 A.forEach(function(r){r.forEach(function(x,c){h+='<div class="x'+x+(sel.indexOf(c)>=0?' sel':R.indexOf(c)>=0?' rep':'')+'"></div>'})});h+='</div>';document.getElementById('cgrid').innerHTML=h;vfit(document.querySelector('#cgrid .cyc'),p,0,30);
 document.querySelectorAll('#cgrid .hd').forEach(function(x){function t(){var c=+x.dataset.c,i=sel.indexOf(c);if(i>=0)sel.splice(i,1);else{if(sel.length==3)sel=[];sel.push(c)}draw()}x.addEventListener('click',t);x.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}})});
 var pk=document.getElementById('cpk');if(sel.length<3){pk.textContent=sel.length?'Columns '+sel.join(', ')+' chosen. Tap '+(3-sel.length)+' more.':'Dark cells are 1, white are 0. Column g = '+b.g+' here.'}else{var S=sel.slice().sort(function(u,v){return u-v}),n1=cov(A,S),n2=cov(A,R);pk.innerHTML='Columns '+S.join(', ')+' show <b>'+n1+' of 8</b> combinations. They move to columns '+R.join(', ')+', which show <b>'+n2+' of 8</b>, the same answer, and contain 0 and '+(R.indexOf(1)>=0?'1':'g = '+b.g)+'.'}}
+draw();window.addEventListener('resize',draw)})();
+(function(){var q=3,v=2,A=[],z=0,r=1,swap=true;for(var a1=0;a1<3;a1++)for(var a0=0;a0<3;a0++)A.push({l:(function(){var m=a1?(a1>1?a1:'')+'x':'';return a0&&m?a0+' + '+m:m||String(a0)})(),x:[0,1,2].map(function(x){return (a0+a1*x)%q}).concat([a1])});
+function grid(id,rows,cls){var h='<div class=lab></div>';for(var c=0;c<4;c++)h+='<div class=hd>'+(c<3?'x = '+c:'a<sub>1</sub>')+'</div>';rows.forEach(function(o){var k=o.k||'';h+='<div class="lab '+k+'"'+(o.i!=null?' data-i='+o.i:'')+'>'+o.l+'</div>';o.x.forEach(function(s,c){h+='<div class="s'+s+' '+k+(o.ch&&o.ch[c]?' chg':'')+(o.i!=null&&cls?' row':'')+'"'+(o.i!=null&&cls?' data-i='+o.i:'')+'>'+s+'</div>'})});var g=document.getElementById(id);vfit(g,4,1,48);g.innerHTML=h}
+function mark(i){return i==z?'zr':i==r?'rr':''}
+function draw(){
+document.getElementById('fc').innerHTML='<button type=button data-s=1 aria-pressed='+swap+'>With the swap</button><button type=button data-s=0 aria-pressed='+(!swap)+'>Skip the swap</button>';
+document.querySelectorAll('#fc button').forEach(function(x){x.addEventListener('click',function(){swap=x.dataset.s=='1';draw()})});
+grid('fa',A.map(function(o,i){return {l:o.l,x:o.x,i:i,k:mark(i)}}),1);
+var B=A.map(function(o){return o.x.slice()});if(swap)for(var c=0;c<4;c++){var s=A[z].x[c];B.forEach(function(row){if(row[c]==s)row[c]=v;else if(row[c]==v)row[c]=s})}
+document.getElementById('fbh').textContent=swap?'After the swap':'No swap';
+grid('fb',B.map(function(x,i){return {l:A[i].l,x:x,k:mark(i)+((i==z||i==r)?' gone':''),ch:x.map(function(s,c){return s!=A[i].x[c]})}}),0);
+var R=B[r],F=[];B.forEach(function(x,i){if(i==z||i==r)return;var y=x.map(function(s,c){return s==v?(R[c]!=v?R[c]:0):s});F.push({l:A[i].l,x:y,ch:y.map(function(s,c){return s!=x[c]})})});
+grid('fr',F,0);
+var miss=[];for(var a=0;a<4;a++)for(var b=a+1;b<4;b++){var seen={};F.forEach(function(o){seen[o.x[a]+''+o.x[b]]=1});['00','01','10','11'].forEach(function(p){if(!seen[p])miss.push('columns '+a+' and '+b+' never show '+p)})}
+var n=document.getElementById('fn'),head='Row z is f = '+A[z].l+' and row r is f = '+A[r].l+'. ';
+if(!miss.length)n.innerHTML=head+'<span style="color:var(--ver);font-weight:700">All 6 pairs of columns show all 4 pairs of symbols: a CA(7; 2, 4, 2).</span>'+(swap?'':' This choice of rows happens to work without the swap, but others do not.');
+else n.innerHTML=head+'<span style="color:#b3261e;font-weight:700">Not a covering array: '+miss.slice(0,3).join(', ')+(miss.length>3?' and '+(miss.length-3)+' more':'')+'.</span> Without the swap, row z is not all 2, so deleting it loses tuples the lemma never replaces.';
+document.querySelectorAll('#fa .row,#fa .lab[data-i]').forEach(function(x){x.style.cursor='pointer';x.addEventListener('click',function(){var i=+x.dataset.i;if(i==z||i==r)return;z=r;r=i;draw()})})}
 draw();window.addEventListener('resize',draw)})();
 (function(){function show(){var h=location.hash.slice(1),any=false;document.querySelectorAll('.vpanel').forEach(function(p){var on=p.dataset.panel===h;p.hidden=!on;if(on)any=true});
 document.getElementById('routes').hidden=any;if(any)setTimeout(function(){window.dispatchEvent(new Event('resize'))},0)}
