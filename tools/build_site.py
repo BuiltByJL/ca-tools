@@ -443,7 +443,7 @@ pre.out{white-space:pre-wrap;word-break:break-all}
 .vpanel>.vgrid>div:first-child{order:1;margin-top:22px}
 .vpanel>.vfoot{order:2}
 .vpanel>.vgrid>.try{order:3;margin-top:30px}
-.code,.out{background:#f6f7f4 !important;color:var(--fg) !important;border:1px solid var(--line);border-left:3px solid var(--ver)}
+.code,.out{overflow-wrap:anywhere;background:#f6f7f4 !important;color:var(--fg) !important;border:1px solid var(--line);border-left:3px solid var(--ver)}
 .out .c,.code .c{color:#0b6e3a !important;font-weight:600}.out .x,.code .x{color:#b3261e !important;font-weight:600}
 .cpb{background:#fff !important;color:var(--fg) !important;border:1px solid var(--line) !important}
 .cpb:hover{border-color:#5fa77d !important}
@@ -2039,7 +2039,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
                ("product", "Products of two arrays", 91, True), ("powercz", "Power construction (Colbourn and Zhou)", 50, True),
                ("fuse", "Fused and Bush orthogonal arrays", 35, True), ("sms", "Shokri, Moura and Stevens", 19, True),
                ("small", "Zero sum, Roux doubling, weight classes", 8, True),
-               ("derived", "Derived sizes", 0, False), ("bounds", "Lower bounds", 0, False)]
+               ("derived", "Derived sizes", 1208, True), ("bounds", "Lower bounds", 876, True)]
     rcards = "".join(('<a href="#%s" data-r="%s"><span class=n>%s</span><b>%s</b><i>see the example</i></a>' % (k, k, format(c, ","), E(n))) if live else
                      ('<span class="rt soon"><b>%s</b><i>%sexample coming</i></span>' % (E(n), ("%s entries, " % format(c, ",")) if c else ""))
                      for k, n, c, live in vroutes)
@@ -2231,7 +2231,59 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<div class=facts><div><b>49,985 + 4 &times; 7,445 + 62,425</b><span>rows of the Roux doubling</span></div><div><b>about 50 seconds</b><span>to rebuild its ingredients and check it</span></div><div><b>under a second</b><span>for the zero sum and weight class certificates</span></div></div>'
              '<p class=fine>Each of the 8 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. Five are zero sum arrays, two are Roux doublings and one is a weight class array. The proofs in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, sections roux-1, weightclass-1 and zerosum-1.</p></div></div>'
              '</section>'
-             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL, h0v(ref_path("power-cz2012")), h0v(cons_path["smolen-2026-11-powercz729/CA_184_4_729_2.cert.json"]), REPO_URL, h0v(ref_path("oa-bush1952")), h0v(ref_path("fuse-ckrs2010")), h0v(cons_path["smolen-2026-11-bush-fuse-1/CA_707271_4_30_24.cert.json"]), REPO_URL, h0v(ref_path("mobius-sms2025")), h0v(ref_path("lfsr-sm2025")), h0v(cons_path["smolen-2026-11-sms-certificates/CA_1171873_4_313_25.cert.json"]), REPO_URL, h0v(ref_path("oa-hss1999")), h0v(ref_path("cube-je1989")), h0v(ref_path("direct-tiga2015")), h0v(ref_path("recur-mc2005")), h0v(cons_path["bai-xundi-2026-12-cert2/CA_142190_5_2908_5.cert.json"]), h0v(cons_path["smolen-2026-11-zerosum-t6/CA_11390625_6_7_15.cert.json"]), h0v(cons_path["smolen-2026-11-t10-k29-weight-classes/CA_142506_10_29_2.cert.json"]), REPO_URL)
+             '<section class=vpanel id=derived data-panel=derived hidden>'
+             '<div class=vbar><a class=vback href="#" data-close>&larr; Back</a><h2>Derived sizes</h2><span class=cnt>1,208 computed sizes</span></div>'
+             '<div class=vgrid><div>'
+             '<p>Some sizes come from no array of their own. They follow from arrays already in the table by a proven rule, such as fusing a symbol or adding a column. These are derived sizes. They are arithmetic, not arrays, so the check is the arithmetic. Every one is written with its working, each ingredient named as CAN(t, k, v) = N, and the whole list is rebuilt from the table on every change to main. A second program, written without the first one\'s code, recomputes every line.</p>'
+             '<div class=thm><b>The rules the best known sizes use.</b> From Colbourn, K&eacute;ri, Rivas Soriano and Schlage-Puchta (<a href="%s">2010</a>): '
+             '<br><br><i>Fuse</i>, Lemma 3.1: CAN(t, k, v) &le; CAN(t, k, v+1) &minus; 2. '
+             '<br><i>Derive</i>, (7): CAN(t, k, v) &le; CAN(t+1, k+1, v) / v, rounded down. '
+             '<br><i>Add a column</i>, Theorem 3.2: CAN(t, k, v) &le; CAN(t, k&minus;1, v) + v(v&minus;1) CAN(t&minus;2, k&minus;2, v). '
+             '<br><br>The list of derived sizes also uses composition, products, Power CT and a few more, at the points where they beat the counted sizes. Only fuse, derive and add a column count toward the best known sizes, on 630 lines of the frame file.</div>'
+             '<h3>Why it works</h3>'
+             '<p>Fuse is the lemma in the fused arrays example. Derive keeps the rows that have the rarest symbol of one column, at most 1/v of the rows, and drops that column, which costs one strength. To add a column, copy the last column. Sets of t columns that do not use both copies are covered by the old array. Sets that do are covered where the copies agree, and for each ordered pair of different symbols x, y, a strength t&minus;2 array on the other columns with x and y written in the two copies covers the rest.</p></div>'
+             '<div class=try><h3>Example: adding a column to OA(8; 3, 4, 2)</h3>'
+             '<p>The zero sum array OA(8; 3, 4, 2) gets a fifth column, a copy of column 3. For t = 3 the strength 1 array is just the two constant rows, so each of the pairs (0, 1) and (1, 0) adds 2 rows: 8 + 2 &times; 1 &times; 2 = 12. An added row is named by the pair it puts in columns 3 and 4 and the symbol it repeats in columns 0 to 2. Tap three columns to see where each tuple comes from. Leave out the added rows to see why they are there.</p>'
+             '<div class=zchips id=dc></div>'
+             '<div class=prow><div style="flex:1 1 0"><h4>The array, 8 + 4 rows</h4><div class=xg id=dg></div></div><div style="flex:1.2 1 0"><h4>The 8 tuples on your columns</h4><div class=xg id=dt></div><div class=pnote id=dn aria-live=polite></div></div></div></div></div>'
+             '<div class=vfoot><div><div class=runh><h3>Commands to check it</h3></div>'
+             '<p>In a copy of the repository, from its top folder. The first command rebuilds every derived size from the table and writes table/derived.csv, and takes a few minutes. git then compares it with the file on main, and prints nothing when they agree. The last line shows one working.</p>'
+             '<pre class="code out" id=runder>python3 tools/derive_table.py\ngit status --short table\ngrep "^3,4,15180," table/derived.csv</pre></div>'
+             '<div><h3>What they print</h3>'
+             '<div class=out>round 1: 66184 changed (27 s)\n...\nround 8: 0 changed (182 s)\n<span class=c>3,4,15180,832,844,1.42,add1,"CAN(3,15179,4)=784 + 4x(4-1)x4",1</span></div>'
+             '<p class=fine>The rounds repeat the rules until nothing changes. The times depend on your computer. git prints nothing, since the rebuilt file is the same as the one on main. The line reads t, v, k, N, the counted size there, how much smaller N is in percent, the rule and its working.</p></div>'
+             '<div><h3>In the table</h3>'
+             '<p><a href="%s">CA(832; 3, 15180, 4)</a> adds one column to the covering perfect hash family array CA(784; 3, 15179, 4): 784 + 4 &times; 3 &times; 4 = 832 rows. No array of that size is on file, but the size is proven, so it counts as the best known there, below the 844 the counted rows give.</p>'
+             '<div class=facts><div><b>1,208</b><span>derived sizes in table/derived.csv</span></div><div><b>630</b><span>of them count toward the best known sizes</span></div><div><b>every change to main</b><span>rebuilds and rechecks them</span></div></div>'
+             '<p class=fine>How the frame file uses them, and the rules in full: <a href="%s/blob/main/table/README.md">table/README.md</a>, sections derived.csv and the frame file.</p></div></div>'
+             '</section>'
+             '<section class=vpanel id=bounds data-panel=bounds hidden>'
+             '<div class=vbar><a class=vback href="#" data-close>&larr; Back</a><h2>Lower bounds</h2><span class=cnt>876 ranges, 175 sizes proven exact</span></div>'
+             '<div class=vgrid><div>'
+             '<p>Every size in the table is an upper bound: someone built an array that big. A lower bound proves that no smaller array exists. Where the two meet, the size is exact, and the table marks it optimal. The bounds are computed from published theorems by one program, which writes each range of k with its bound, the rule and the paper. Its tests recompute every rule on their own and check each range against it.</p>'
+             '<div class=thm><b>Three of the rules.</b> '
+             '<br><br><i>Counting</i>: CAN(t, k, v) &ge; v<sup>t</sup>. '
+             '<br><i>Fixing a symbol</i> (<a href="%s">2011</a>): CAN(t, k, v) &ge; v CAN(t&minus;1, k&minus;1, v). '
+             '<br><i>Kleitman and Spencer</i> (<a href="%s">1973</a>, Theorem 1): CAN(2, k, 2) is the least N with C(N&minus;1, &lceil;N/2&rceil;) &ge; k, exactly. '
+             '<br><br>The table uses 14 rules in all, among them Katona, Poljak and Tuza, Stevens, Moura and Mendelsohn, Choi, Kim and Oh, and the bounds on orthogonal arrays of Bush and of Kounias and Petros.</div>'
+             '<h3>Why it works</h3>'
+             '<p>Counting: t columns have v<sup>t</sup> tuples to show, one row each at best. Fixing a symbol: the rows with symbol s in one column, with that column dropped, cover every (t&minus;1)-tuple on the rest, so each of the v symbols needs CAN(t&minus;1, k&minus;1, v) rows of its own. Kleitman and Spencer: put a row of zeros first. Each other column is then a set of rows, and two columns cover all four pairs exactly when the two sets meet and neither contains the other, since the row of zeros gives 00. They counted the largest such family exactly.</p></div>'
+             '<div class=try><h3>Example: binary strength 2, exact</h3>'
+             '<p>Pick N. The columns are a 0 on top, then every way of placing &lceil;N/2&rceil; ones in the other N&minus;1 rows. Two of those sets always meet and never contain each other, so every pair of columns shows 00, 01, 10 and 11, and Kleitman and Spencer showed no N-row array has more columns. Tap two column numbers to see their pairs.</p>'
+             '<div class=zchips id=bc></div>'
+             '<div class=prow><div style="flex:2 1 0"><h4 id=bh>The array</h4><div class=xg id=bg></div></div><div style="flex:1 1 0"><h4>CAN(2, k, 2), exact</h4><div class=xg id=bt></div></div></div><div class=pnote id=bn aria-live=polite></div></div></div>'
+             '<div class=vfoot><div><div class=runh><h3>Commands to check it</h3></div>'
+             '<p>In a copy of the repository, from its top folder. The first command rebuilds every bound and writes table/lower_bounds.csv, git compares it with the file on main, and the last line shows the exact values for binary strength 2 up to 15 columns.</p>'
+             '<pre class="code out" id=runlb>python3 tools/lower_bounds.py\ngit status --short table\ngrep "^2,2,[0-9]*,[0-9]*,[4-7],R3" table/lower_bounds.csv | cut -d, -f1-6</pre></div>'
+             '<div><h3>What they print</h3>'
+             '<div class=out>lower_bounds.csv: 876 ranges covering every k up to the largest of the table and the frame for 124 (t, v)\n<span class=c>2,2,3,3,4,R3</span>\n<span class=c>2,2,4,4,5,R3</span>\n<span class=c>2,2,5,10,6,R3</span>\n<span class=c>2,2,11,15,7,R3</span></div>'
+             '<p class=fine>git prints nothing, since the rebuilt file is the same as the one on main. Each line reads t, v, the range of k, the bound and the rule.</p></div>'
+             '<div><h3>In the table</h3>'
+             '<p>175 sizes are exact. 123 of them meet the counting bound v<sup>t</sup>, which the zero sum and Bush orthogonal arrays reach, since every tuple appears in them exactly once. 18 are binary strength 2, like <a href="%s">CA(6; 2, 10, 2)</a>, the array in the example with N = 6.</p>'
+             '<div class=facts><div><b>876</b><span>ranges of k, each with its bound and theorem</span></div><div><b>175</b><span>sizes in the table proven exact</span></div><div><b>14</b><span>published rules</span></div></div>'
+             '<p class=fine>The rules with their theorems and papers: <a href="%s/blob/main/tools/lower_bounds.py">tools/lower_bounds.py</a>. Every range with its reference: <a href="%s/blob/main/table/lower_bounds.csv">table/lower_bounds.csv</a>.</p></div></div>'
+             '</section>'
+             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL, h0v(ref_path("power-cz2012")), h0v(cons_path["smolen-2026-11-powercz729/CA_184_4_729_2.cert.json"]), REPO_URL, h0v(ref_path("oa-bush1952")), h0v(ref_path("fuse-ckrs2010")), h0v(cons_path["smolen-2026-11-bush-fuse-1/CA_707271_4_30_24.cert.json"]), REPO_URL, h0v(ref_path("mobius-sms2025")), h0v(ref_path("lfsr-sm2025")), h0v(cons_path["smolen-2026-11-sms-certificates/CA_1171873_4_313_25.cert.json"]), REPO_URL, h0v(ref_path("oa-hss1999")), h0v(ref_path("cube-je1989")), h0v(ref_path("direct-tiga2015")), h0v(ref_path("recur-mc2005")), h0v(cons_path["bai-xundi-2026-12-cert2/CA_142190_5_2908_5.cert.json"]), h0v(cons_path["smolen-2026-11-zerosum-t6/CA_11390625_6_7_15.cert.json"]), h0v(cons_path["smolen-2026-11-t10-k29-weight-classes/CA_142506_10_29_2.cert.json"]), REPO_URL, h0v(ref_path("fuse-ckrs2010")), h0v(row_path(3, 4, 15180)), REPO_URL, h0v(ref_path("lb-lkklf2011")), h0v(ref_path("binary-ks1973")), h0v(row_path(2, 2, 10)), REPO_URL, REPO_URL)
     vscript = r"""<script>window.vfit=function(el,cols,lab,mx){if(!el)return;var box=el.parentNode,w=box.clientWidth;if(!w)return;var lw=0;if(lab){var t=el.querySelector('.lab,.hd');lw=lab?Math.max(40,(el.querySelector('.lab')||{offsetWidth:56}).offsetWidth||56):0}var gap=parseFloat(getComputedStyle(el).columnGap)||2,c=Math.floor((w-lw-gap*cols)/cols);c=Math.max(12,Math.min(mx||52,c));el.style.gridTemplateColumns=(lab?'auto ':'')+'repeat('+cols+','+c+'px)';el.style.setProperty('--c',Math.round(Math.min(c,44)*.92)+'px')};
 (function(){var cols=[];for(var a=0;a<3;a++)for(var b=0;b<3;b++)cols.push([a,b]);var Q=[[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],[[1,0,0],[0,1,0],[0,0,1]]],both=true,sel=[];
 function H(){var r=[cols.map(function(c){return c[0]%3})];if(both)r.push(cols.map(function(c){return (c[0]+c[1])%3}));return r}
@@ -2358,6 +2410,37 @@ document.querySelectorAll('#xrg .hd.pk').forEach(function(x){x.addEventListener(
 function draw(){chips('xc',[['z','Zero sum'],['w','Weight classes'],['r','Roux doubling']],mode,function(x){mode=x;draw()});
 ['z','w','r'].forEach(function(m){document.getElementById('x'+m).hidden=m!=mode});if(mode=='z')drawZ();else if(mode=='w')drawW();else drawR()}
 rs=[0,3,1];draw();window.addEventListener('resize',draw)})();
+(function(){var sel=[0,3,4],noX=false;
+function draw(){var el=document.getElementById('dc');el.innerHTML='<button type=button data-x=0 aria-pressed='+(!noX)+'>All rows</button><button type=button data-x=1 aria-pressed='+noX+'>Leave out the added rows</button>';el.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){noX=b.dataset.x=='1';draw()})});
+var X=[];for(var m=0;m<8;m++){var r=[(m>>2)&1,(m>>1)&1,m&1];r.push((r[0]+r[1]+r[2])%2);r.push(r[3]);X.push(['row '+m,r,0])}
+[[0,1],[1,0]].forEach(function(p){[0,1].forEach(function(c){X.push([p[0]+''+p[1]+', all '+c,[c,c,c,p[0],p[1]],1])})});
+var h='<div class=lab></div>';for(var c=0;c<5;c++)h+='<div class="hd pk'+(sel.indexOf(c)>=0?' sel':'')+'" data-c='+c+'>'+c+'</div>';
+X.forEach(function(r){var off=noX&&r[2];h+='<div class="lab'+(off?' off':'')+'">'+r[0]+'</div>';r[1].forEach(function(x,c){h+='<div class="s'+x+(sel.indexOf(c)>=0?' sel':'')+(off?' off':'')+'">'+x+'</div>'})});
+var g=document.getElementById('dg');vfit(g,5,1,40);g.innerHTML=h;
+var T=document.getElementById('dt'),n=document.getElementById('dn');
+if(sel.length<3){T.innerHTML='';n.innerHTML='Tap '+(3-sel.length)+' more column number'+(3-sel.length>1?'s':'')+' in the array.'}
+else{var S=sel.slice().sort(function(a,b){return a-b}),t='<div class=hd>tuple</div><div class=hd>from</div>',miss=0;
+for(var m=0;m<8;m++){var tu=[(m>>2)&1,(m>>1)&1,m&1],src=X.filter(function(r){return !(noX&&r[2])&&S.every(function(c,i){return r[1][c]==tu[i]})}).map(function(r){return r[0]});if(!src.length)miss++;t+='<div>'+tu.join('')+'</div><div class='+(src.length?'one':'zero')+' style="justify-content:flex-start;padding:0 8px">'+(src.length?src.slice(0,2).join('; '):'missing')+'</div>'}
+T.style.gridTemplateColumns='auto auto';T.style.setProperty('--c','30px');T.innerHTML=t;
+var both=S.indexOf(3)>=0&&S.indexOf(4)>=0;n.innerHTML=(both?'Columns 3 and 4 are the two copies. Tuples that agree there come from the old array, and the others from the added rows. ':'These columns do not use both copies, so the old array shows every tuple. ')+(miss?'<span style="color:#b3261e;font-weight:700">'+miss+' of 8 tuples missing.</span>':'<span style="color:var(--ver);font-weight:700">All 8 tuples shown, so a CA(12; 3, 5, 2).</span>')}
+document.querySelectorAll('#dg .hd.pk').forEach(function(x){x.addEventListener('click',function(){var c=+x.dataset.c,i=sel.indexOf(c);if(i>=0)sel.splice(i,1);else{if(sel.length==3)sel=[];sel.push(c)}draw()})})}
+draw();window.addEventListener('resize',draw)})();
+(function(){var N=6,sel=[0,1];
+function comb(n,k){var out=[];(function go(st,a){if(a.length==k){out.push(a.slice());return}for(var i=st;i<n;i++){a.push(i);go(i+1,a);a.pop()}})(0,[]);return out}
+function C(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
+function draw(){var el=document.getElementById('bc');el.innerHTML=[4,5,6,7].map(function(x){return '<button type=button data-x='+x+' aria-pressed='+(x==N)+'>N = '+x+'</button>'}).join('');el.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){N=+b.dataset.x;sel=[0,1];draw()})});
+var m=Math.ceil(N/2),cols=comb(N-1,m).map(function(S){var c=[0];for(var r=0;r<N-1;r++)c.push(S.indexOf(r)>=0?1:0);return c}),k=cols.length;
+var h='<div class=lab></div>';for(var c=0;c<k;c++)h+='<div class="hd pk'+(sel.indexOf(c)>=0?' sel':'')+'" data-c='+c+'>'+c+'</div>';
+for(var r=0;r<N;r++){h+='<div class=lab>'+r+'</div>';cols.forEach(function(col,c){h+='<div class="s'+col[r]+(sel.indexOf(c)>=0?' sel':'')+'">'+col[r]+'</div>'})}
+var g=document.getElementById('bg');vfit(g,k,1,40);g.innerHTML=h;document.getElementById('bh').textContent='The array: '+N+' rows, '+k+' columns';
+var t='<div class=hd>k</div><div class=hd>CAN</div>',lo=2;for(var n=4;n<=9;n++){var hi=C(n-1,Math.ceil(n/2));t+='<div'+(n==N?' class=one':'')+' style="padding:0 8px">'+(lo+1==hi?hi:(lo+1)+' to '+hi)+'</div><div'+(n==N?' class=one':'')+'>'+n+'</div>';lo=hi}
+var T=document.getElementById('bt');T.style.gridTemplateColumns='auto auto';T.style.setProperty('--c','30px');T.innerHTML=t;
+var bad=0;for(var a=0;a<k;a++)for(var b=a+1;b<k;b++){var s={};for(var r=0;r<N;r++)s[cols[a][r]+''+cols[b][r]]=1;if(Object.keys(s).length<4)bad++}
+var msg=(bad?'':'<span style="color:var(--ver);font-weight:700">All '+(k*(k-1)/2)+' pairs of columns show all four pairs: a CA('+N+'; 2, '+k+', 2), and '+N+' rows is the least possible for '+k+' columns.</span>');
+if(sel.length==2){var a=sel[0],b=sel[1],rows={};for(var r=0;r<N;r++){var p=cols[a][r]+''+cols[b][r];(rows[p]=rows[p]||[]).push(r)}msg+='<br>Columns '+a+' and '+b+': '+['00','01','10','11'].map(function(p){return p+' in row'+((rows[p]||[]).length>1?'s ':' ')+(rows[p]||['none']).join(', ')}).join('; ')+'.'}else msg+=' Tap two column numbers.';
+document.getElementById('bn').innerHTML=msg;
+document.querySelectorAll('#bg .hd.pk').forEach(function(x){x.addEventListener('click',function(){var c=+x.dataset.c,i=sel.indexOf(c);if(i>=0)sel.splice(i,1);else{if(sel.length==2)sel=[];sel.push(c)}draw()})})}
+draw();window.addEventListener('resize',draw)})();
 (function(){function show(){var h=location.hash.slice(1),any=false;document.querySelectorAll('.vpanel').forEach(function(p){var on=p.dataset.panel===h;p.hidden=!on;if(on)any=true});
 document.getElementById('routes').hidden=any;if(any)setTimeout(function(){window.dispatchEvent(new Event('resize'))},0)}
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}})});window.addEventListener('hashchange',show);document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'',location.pathname+location.search);show();document.getElementById('routes').scrollIntoView()})});show()})();
