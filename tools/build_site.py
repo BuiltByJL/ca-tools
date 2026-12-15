@@ -317,29 +317,35 @@ table.lg,.cl,.doc table{display:block;overflow-x:auto;white-space:normal}
 .vback:hover{background:#000}
 .vbar h2{font-family:@SERIF@;font-weight:400;font-size:2rem;margin:0;line-height:1.1}
 .vbar .cnt{color:var(--mute);font-size:.95rem}
-.vgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-top:22px;align-items:start}
+.vgrid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:22px}
+.vgrid>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-content:start}
+.vgrid>div:first-child>*{grid-column:1}
+.vgrid>div:first-child>.thm{grid-column:2;grid-row:1/span 4;align-self:start;margin:0}
+@media (max-width:1000px){.vgrid>div:first-child{grid-template-columns:1fr}.vgrid>div:first-child>.thm{grid-column:1;grid-row:auto;margin:0 0 18px}}
 .vgrid p{line-height:1.6;margin:0 0 12px}
 .vgrid h3,.vfoot h3{font-size:1.02rem;margin:0 0 8px}
 .thm{border-left:3px solid var(--ver);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;line-height:1.6;margin:0 0 18px}
 .try{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .try p{color:var(--mute);font-size:.93rem}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:900px){.trow{grid-template-columns:1fr}}
 .vecs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
 .vecs .vc{text-align:center}
 .vecs .vc span{display:block;font-size:.72rem;color:var(--mute);margin-bottom:3px}
-.vecs button{font:700 1rem ui-monospace,Menlo,monospace;min-width:68px;height:48px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.vecs button{font:700 1.15rem ui-monospace,Menlo,monospace;min-width:84px;height:56px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer}
 .vecs button:hover{border-color:#5fa77d}
 .vecs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .pairs2{list-style:none;margin:0;padding:0;font-size:.9rem;line-height:1.9}
 .pairs2 .ok{color:var(--ver);font-weight:700}.pairs2 .no{color:#b3261e;font-weight:700}
 .verdict{margin-top:10px;font-weight:700}
 .verdict.ok{color:var(--ver)}.verdict.no{color:#b3261e}
-.arrg{display:inline-grid;grid-template-columns:repeat(5,auto);gap:3px;font:600 .9rem ui-monospace,Menlo,monospace}
-.arrg div{min-width:38px;height:27px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.arrg{display:inline-grid;justify-self:start;grid-template-columns:auto repeat(4,56px);gap:3px;font:600 1.05rem ui-monospace,Menlo,monospace}
+.arrg div{min-width:48px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:4px}
 .arrg .hd{color:var(--mute);font-size:.7rem}
 .arrg .b{color:var(--mute);font-size:.7rem;font-weight:500;justify-content:flex-start;padding-right:4px}
 .arrg .s0{background:#f2f2ee}.arrg .s1{background:#d7ebde}.arrg .s2{background:#9fcdb0}
-.vfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
+.vfoot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;margin-top:28px}
+.vfoot>div:nth-child(3){grid-column:1/-1}
 .runh{display:flex;justify-content:space-between;align-items:center}
 .runh h3{margin:0}
 .copy{font:600 .82rem system-ui;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer}
@@ -350,7 +356,6 @@ pre.out{white-space:pre-wrap;word-break:break-all}
 .vfoot p{line-height:1.6;margin:0 0 8px}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 8px}
 .facts b{display:block;font-size:1.5rem;line-height:1.1}.facts span{font-size:.82rem;color:var(--mute)}
-@media (max-width:1200px){.vfoot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vfoot>div:last-child{grid-column:1/-1}}
 @media (max-width:1000px){.vgrid,.vfoot{grid-template-columns:1fr;gap:24px}}
 @media (max-width:560px){.trow{grid-template-columns:1fr}}
 
@@ -367,10 +372,10 @@ pre.out{white-space:pre-wrap;word-break:break-all}
 .chk.one{grid-template-columns:1fr}
 .chk .intro{max-width:60rem}
 
-.cyc{display:inline-grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px}
-.cyc div{width:16px;height:16px;background:#fff}
+.cyc{gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px}
+.cyc div{height:var(--c,22px);background:#fff}
 .cyc .x1{background:#1f6b45}.cyc .x0{background:#fff}
-.cyc .hd{background:var(--bg);font:600 9px ui-monospace,Menlo,monospace;color:var(--mute);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cyc .hd{background:var(--bg);font:600 calc(var(--c,22px)*.45) ui-monospace,Menlo,monospace;color:var(--mute);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cyc .hd.sel{background:var(--acc);color:#fff}.cyc .hd.rep{background:#c98a00;color:#fff}
 .cyc .x1.sel{background:#1f4e8c}.cyc .x0.sel{background:#cfe0f5}
 .cyc .x1.rep{background:#9a6a00}.cyc .x0.rep{background:#f7e3b5}
@@ -381,26 +386,29 @@ pre.out{white-space:pre-wrap;word-break:break-all}
 .cstat b{display:block;font-size:1.35rem;line-height:1.1}.cstat span{font-size:.8rem;color:var(--mute)}
 .cpick{font-size:.9rem;line-height:1.7;margin-top:8px}
 
-.pgrid{display:inline-grid;gap:2px;font:600 .85rem ui-monospace,Menlo,monospace}
-.pgrid div{min-width:30px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#f2f2ee}
-.pgrid .s1{background:#9fcdb0}.pgrid .hd{background:none;color:var(--mute);font-size:.68rem}
+.pgrid{gap:2px;font:600 .85rem ui-monospace,Menlo,monospace}
+.pgrid div{min-width:0;height:var(--c,40px);font-size:calc(var(--c,40px)*.42);display:flex;align-items:center;justify-content:center;border-radius:4px;background:#f2f2ee}
+.pgrid .s1{background:#9fcdb0}.pgrid .hd{background:none;color:var(--mute);font-size:.8rem}
 .pgrid .row{cursor:pointer}.pgrid .pick{outline:2px solid var(--acc);outline-offset:-2px}
 .pgrid .gone{opacity:.25;text-decoration:line-through}
-.prow{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.prow{display:flex;gap:40px;align-items:flex-start}
+.prow>div{flex:1 1 0;min-width:0}
+.zg,.pgrid,.cyc{display:grid !important;width:max-content;max-width:100%}
+@media (max-width:900px){.prow{flex-direction:column;gap:18px}.prow>div{width:100%;flex:none !important}}
 .prow h4{font-size:.85rem;margin:0 0 6px;color:var(--mute);font-weight:600}
 .pnote{font-size:.9rem;margin-top:10px}
 
 .zchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
 .zchips button{font:600 .88rem system-ui;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .zchips button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg)}
-.zg{display:inline-grid;gap:2px;font:600 .82rem ui-monospace,Menlo,monospace}
-.zg div{min-width:26px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#f2f2ee}
-.zg .hd{background:none;color:var(--mute);font-size:.66rem;cursor:pointer}
+.zg{gap:2px;font:600 .82rem ui-monospace,Menlo,monospace}
+.zg div{min-width:0;height:var(--c,40px);font-size:calc(var(--c,40px)*.42);display:flex;align-items:center;justify-content:center;border-radius:4px;background:#f2f2ee}
+.zg .hd{background:none;color:var(--mute);font-size:.8rem;cursor:pointer}
 .zg .hd.sel{background:var(--acc);color:#fff}
 .zg .s1{background:#9fcdb0}.zg .b1{box-shadow:inset 0 -3px 0 #c98a00}
 .zg .h0{background:#eef3fb}.zg .h1{background:#cfe0f5}.zg .h2{background:#9dbce6}
 .zg .sel{outline:2px solid var(--acc);outline-offset:-2px}
-.zg .lab{background:none;color:var(--mute);font-size:.66rem;justify-content:flex-start;padding-right:4px}
+.zg .lab{background:none;color:var(--mute);font-size:.8rem;justify-content:flex-start;padding-right:8px}
 """.replace("@SERIF@", SERIF)
 
 
@@ -2044,7 +2052,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              'Every set can be moved to one that contains column 0 and either column 1 or column g, so only those sets need checking.</p></div>'
              '<div class=try><h3>Try it: v = 2, strength 3</h3>'
              '<p>Pick a prime. Then tap three column numbers to choose a set: it is shown in blue, and the set it moves to, containing column 0 and 1 or g, in gold.</p>'
-             '<div class=pchips id=cp></div><div class=cstat id=cst></div><div id=cgrid></div><div class=cpick id=cpk aria-live=polite></div></div></div>'
+             '<div class=prow><div style="flex:1 1 0"><div class=pchips id=cp></div><div class=cstat id=cst></div><div class=cpick id=cpk aria-live=polite></div></div><div style="flex:1.7 1 0"><div id=cgrid></div></div></div></div></div>'
              '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runcyc>Copy</button></div>'
              '<p>In a copy of the repository, from its top folder. The certificate for p = 19 is a few lines of JSON. The same certificate with p = 13 fails.</p>'
              '<pre class=out id=runcyc>cat &gt; c19.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "cyclo-1",\n "t": 3, "v": 2, "p": 19, "g": 2, "form": "plain",\n "expected": {"N": 19, "k": 19,\n  "array_sha256": "e47e4c6d8a68adf49d43c6a078c9cdf64eacb7b2abd37b6c3ee455f993e679a9"}}\nEOF\npython3 tools/construction_cert.py c19.json\n\ncat &gt; c13.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "cyclo-1",\n "t": 3, "v": 2, "p": 13, "g": 2, "form": "plain",\n "expected": {"N": 13, "k": 13,\n  "array_sha256": "64bf8345d86f971d7f6b7dc507e37aaceec9e5a889d8773c0e7aa409561ff171"}}\nEOF\npython3 tools/construction_cert.py c13.json</pre></div>'
@@ -2068,8 +2076,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              'A row that reads the same symbol c in every column only ever shows the pair (c, c), and the theorem shows that pair is always shown by another row that stays. So it can go.</p></div>'
              '<div class=try><h3>Try it: two copies of CA(4; 2, 3, 2)</h3>'
              '<p>Tap a row of A and a row of B to leave them out. Each is relabelled to read one symbol across, 0 for A and 1 for B. The product shrinks from 8 rows to 6, and every pair of its 9 columns is still covered.</p>'
-             '<div class=prow><div><h4>A</h4><div class=pgrid id=pa></div></div><div><h4>B</h4><div class=pgrid id=pb></div></div></div>'
-             '<div class=prow style="margin-top:14px"><div><h4 id=pph>The product</h4><div class=pgrid id=pp></div></div></div><div class=pnote id=pn aria-live=polite></div></div></div>'
+             '<div class=prow><div style="flex:4 1 0"><h4>A</h4><div class=pgrid id=pa></div></div><div style="flex:4 1 0"><h4>B</h4><div class=pgrid id=pb></div></div><div style="flex:10 1 0"><h4 id=pph>The product</h4><div class=pgrid id=pp></div></div></div><div class=pnote id=pn aria-live=polite></div></div></div>'
              '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runprod>Copy</button></div>'
              '<p>In a copy of the repository, from its top folder. The first certificate leaves out row 0 of each ingredient. The second tries to leave out rows 0 and 1 of A, which agree in column 0.</p>'
              '<pre class=out id=runprod>cat &gt; prod.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "product-ctj-1", "t": 2, "v": 2,\n "first": {"rows": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]]},\n "second": {"rows": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]]},\n "constant": [[0], [0]],\n "expected": {"N": 6, "k": 9,\n  "array_sha256": "9930408cf8881e9f6b551900a9a79621d8336e7010675c4aedc5ac8bfcfcf2ae"}}\nEOF\npython3 tools/construction_cert.py prod.json --write prod.txt\n./ca_verify prod.txt 2 2\n\nsed \'s/"constant": \\[\\[0\\], \\[0\\]\\]/"constant": [[0, 1], []]/\' prod.json &gt; bad.json\npython3 tools/construction_cert.py bad.json</pre>'
@@ -2109,35 +2116,36 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<p class=fine>Each of the 50 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. The proof in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, section Power CZ.</p></div></div>'
              '</section>'
              '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL, h0v(ref_path("power-cz2012")), h0v(cons_path["smolen-2026-11-powercz729/CA_184_4_729_2.cert.json"]), REPO_URL)
-    vscript = r"""<script>(function(){var cols=[];for(var a=0;a<3;a++)for(var b=0;b<3;b++)cols.push([a,b]);var Q=[[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],[[1,0,0],[0,1,0],[0,0,1]]],both=true,sel=[];
+    vscript = r"""<script>window.vfit=function(el,cols,lab,mx){if(!el)return;var box=el.parentNode,w=box.clientWidth,lw=0;if(lab){var t=el.querySelector('.lab,.hd');lw=lab?Math.max(40,(el.querySelector('.lab')||{offsetWidth:56}).offsetWidth||56):0}var gap=parseFloat(getComputedStyle(el).columnGap)||2,c=Math.floor((w-lw-gap*cols)/cols);c=Math.max(12,Math.min(mx||52,c));el.style.gridTemplateColumns=(lab?'auto ':'')+'repeat('+cols+','+c+'px)';el.style.setProperty('--c',Math.round(Math.min(c,44)*.92)+'px')};
+(function(){var cols=[];for(var a=0;a<3;a++)for(var b=0;b<3;b++)cols.push([a,b]);var Q=[[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],[[1,0,0],[0,1,0],[0,0,1]]],both=true,sel=[];
 function H(){var r=[cols.map(function(c){return c[0]%3})];if(both)r.push(cols.map(function(c){return (c[0]+c[1])%3}));return r}
 function draw(){var h=H(),A=[];h.forEach(function(row,i){Q[i].forEach(function(q,j){A.push([i,j,row.map(function(x){return q[x]})])})});
 document.getElementById('zc').innerHTML='<button type=button data-z=1 aria-pressed='+both+'>Both rows of H</button><button type=button data-z=0 aria-pressed='+(!both)+'>Only row 0 of H</button>';
 document.querySelectorAll('#zc button').forEach(function(x){x.addEventListener('click',function(){both=x.dataset.z=='1';draw()})});
 var g='<div class=lab></div>';cols.forEach(function(c,i){g+='<div class="hd'+(sel.indexOf(i)>=0?' sel':'')+'" data-c='+i+' title="'+c[0]+' + '+c[1]+'x">'+i+'</div>'});
 h.forEach(function(row,i){g+='<div class=lab>x = '+i+'</div>';row.forEach(function(x,c){g+='<div class="h'+x+(sel.indexOf(c)>=0?' sel':'')+'">'+x+'</div>'})});
-var zh=document.getElementById('zh');zh.style.gridTemplateColumns='auto repeat(9,26px)';zh.innerHTML=g;
+var zh=document.getElementById('zh');vfit(zh,9,1);zh.innerHTML=g;
 var a='<div class=lab></div>';cols.forEach(function(c,i){a+='<div class="hd'+(sel.indexOf(i)>=0?' sel':'')+'" data-c='+i+'>'+i+'</div>'});
 A.forEach(function(r){a+='<div class=lab>Q'+r[0]+' run '+r[1]+'</div>';r[2].forEach(function(x,c){a+='<div class="s'+x+(r[0]==1?' b1':'')+(sel.indexOf(c)>=0?' sel':'')+'">'+x+'</div>'})});
-var za=document.getElementById('za');za.style.gridTemplateColumns='auto repeat(9,26px)';za.innerHTML=a;
+var za=document.getElementById('za');vfit(za,9,1);za.innerHTML=a;
 var bad=0;for(var p=0;p<9;p++)for(var q=p+1;q<9;q++){var s={};A.forEach(function(r){s[r[2][p]+''+r[2][q]]=1});if(Object.keys(s).length<4)bad++}
 var n=document.getElementById('zn'),msg=(bad?'<span style="color:#b3261e;font-weight:700">'+bad+' of 36 pairs of columns miss a pair of symbols. The kinds 01 and 10 are claimed in one row only, and (S) needs more than (e&minus;1)&times;1 = 1.</span>':'<span style="color:var(--ver);font-weight:700">All 36 pairs of columns show all 4 pairs of symbols: a CA(7; 2, 9, 2).</span>');
 if(sel.length==2){var c1=sel[0],c2=sel[1],sep=h.map(function(row,i){return row[c1]!=row[c2]?i:-1}).filter(function(i){return i>=0});
 msg+='<br>Columns '+c1+' and '+c2+' are '+cols[c1][0]+' + '+cols[c1][1]+'x and '+cols[c2][0]+' + '+cols[c2][1]+'x. '+(sep.length?'Row'+(sep.length>1?'s ':' ')+sep.join(' and ')+' of H keep'+(sep.length>1?'':'s')+' them apart, so 01 and 10 come from block'+(sep.length>1?'s ':' ')+sep.join(' and ')+'. ':'No row of H keeps them apart, so they read the same in every run and 01 and 10 never appear. ')+'00 and 11 come from block 0, where row 0 shows every pair.'}
 else msg+=' Tap two column numbers.';n.innerHTML=msg;
 document.querySelectorAll('#zh .hd,#za .hd').forEach(function(x){x.addEventListener('click',function(){var c=+x.dataset.c,i=sel.indexOf(c);if(i>=0)sel.splice(i,1);else{if(sel.length==2)sel=[];sel.push(c)}draw()})})}
-draw()})();
+draw();window.addEventListener('resize',draw)})();
 (function(){var A=[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],sa=[],sb=[];
 function relabel(M,R,base){var X=M.map(function(r){return r.slice()});for(var c=0;c<3;c++){var m={};R.forEach(function(r,i){m[X[r][c]]=base+i});var src=[0,1].filter(function(s){return !(s in m)}),used=R.map(function(r,i){return base+i}),dst=[0,1].filter(function(s){return used.indexOf(s)<0});src.forEach(function(s,i){m[s]=dst[i]});X.forEach(function(r){r[c]=m[r[c]]})}return X}
 function okS(R,M){for(var i=0;i<R.length;i++)for(var j=i+1;j<R.length;j++)for(var c=0;c<3;c++)if(M[R[i]][c]==M[R[j]][c])return [R[i],R[j],c];return null}
-function grid(id,M,R,cl){var h='<div class=hd></div>';for(var c=0;c<3;c++)h+='<div class=hd>'+c+'</div>';M.forEach(function(r,n){h+='<div class="hd row" data-'+cl+'='+n+'>row '+n+'</div>';r.forEach(function(x){h+='<div class="row s'+x+(R.indexOf(n)>=0?' pick':'')+'" data-'+cl+'='+n+'>'+x+'</div>'})});var g=document.getElementById(id);g.style.gridTemplateColumns='auto repeat(3,30px)';g.innerHTML=h}
+function grid(id,M,R,cl){var h='<div class=hd></div>';for(var c=0;c<3;c++)h+='<div class=hd>'+c+'</div>';M.forEach(function(r,n){h+='<div class="hd row" data-'+cl+'='+n+'>row '+n+'</div>';r.forEach(function(x){h+='<div class="row s'+x+(R.indexOf(n)>=0?' pick':'')+'" data-'+cl+'='+n+'>'+x+'</div>'})});var g=document.getElementById(id);vfit(g,3,1);g.innerHTML=h}
 function draw(){var badA=okS(sa,A),badB=okS(sb,A),tot=sa.length+sb.length,over=tot>2;
 grid('pa',A,sa,'a');grid('pb',A,sb,'b');
 var Ar=relabel(A,sa.length&&!badA&&!over?sa:[],0),Br=relabel(A,sb.length&&!badB&&!over?sb:[],sa.length),rows=[];
 Ar.forEach(function(r,n){if(sa.indexOf(n)<0||badA||over)rows.push(['A'+n,[0,1,2].map(function(i){return [0,1,2].map(function(){return r[i]})}).reduce(function(a,b){return a.concat(b)})])});
 Br.forEach(function(r,n){if(sb.indexOf(n)<0||badB||over)rows.push(['B'+n,[0,1,2].map(function(){return r}).reduce(function(a,b){return a.concat(b)})])});
 var h='<div class=hd></div>';for(var i=0;i<3;i++)for(var j=0;j<3;j++)h+='<div class=hd>'+i+','+j+'</div>';rows.forEach(function(r){h+='<div class=hd>'+r[0]+'</div>';r[1].forEach(function(x){h+='<div class=s'+x+'>'+x+'</div>'})});
-var g=document.getElementById('pp');g.style.gridTemplateColumns='auto repeat(9,30px)';g.innerHTML=h;
+var g=document.getElementById('pp');vfit(g,9,1);g.innerHTML=h;
 var bad=0;for(var a=0;a<9;a++)for(var b=a+1;b<9;b++){var s={};rows.forEach(function(r){s[r[1][a]+''+r[1][b]]=1});if(Object.keys(s).length<4)bad++}
 document.getElementById('pph').textContent='The product: '+rows.length+' rows, 9 columns (i, j)';
 var n=document.getElementById('pn');
@@ -2145,7 +2153,7 @@ if(badA||badB){var z=badA||badB;n.innerHTML='<span style="color:#b3261e;font-wei
 else if(over){n.innerHTML='<span style="color:#b3261e;font-weight:700">At most v = 2 rows can be left out in all.</span>'}
 else n.innerHTML=(bad?'<span style="color:#b3261e;font-weight:700">'+bad+' of 36 column pairs miss a pair of symbols.</span>':'<span style="color:var(--ver);font-weight:700">All 36 pairs of columns show all 4 pairs of symbols: a CA('+rows.length+'; 2, 9, 2).</span>')+(tot?'':' Tap a row of A and a row of B to leave them out.');
 document.querySelectorAll('#pa .row,#pb .row').forEach(function(x){x.addEventListener('click',function(){var isA='a' in x.dataset,n=+(isA?x.dataset.a:x.dataset.b),L=isA?sa:sb,i=L.indexOf(n);if(i>=0)L.splice(i,1);else L.push(n);draw()})})}
-draw()})();
+draw();window.addEventListener('resize',draw)})();
 (function(){var P=[7,11,13,19,23],cur=19,sel=[];function prim(p){for(var g=2;g<p;g++){var s={},x=1;for(var i=1;i<p;i++){x=x*g%p;s[x]=1}if(Object.keys(s).length==p-1)return g}}
 function C(n,k){if(k<0||k>n)return 0;var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
 function build(p){var g=prim(p),lg={},x=1;for(var i=0;i<p-1;i++){lg[x]=i;x=x*g%p}var A=[];for(var r=0;r<p;r++){var row=[];for(var c=0;c<p;c++)row.push(c==r?0:lg[((c-r)%p+p)%p]%2);A.push(row)}return {A:A,g:g,lg:lg}}
@@ -2156,11 +2164,11 @@ document.getElementById('cp').innerHTML=P.map(function(q){return '<button type=b
 document.querySelectorAll('#cp button').forEach(function(x){x.addEventListener('click',function(){cur=+x.dataset.p;sel=[];draw()})});
 var red=C(p-2,1)+C(p-3,1);document.getElementById('cst').innerHTML='<div><b>'+C(p,3).toLocaleString()+'</b><span>sets of 3 columns</span></div><div><b>'+red+'</b><span>checked using the symmetry</span></div><div><b class='+(bad?'"no" style="color:#b3261e"':'"ok" style="color:var(--ver)"')+'>'+(bad?bad+' uncovered':'none uncovered')+'</b><span>'+(bad?'not strength 3':'a CA('+p+'; 3, '+p+', 2)')+'</span></div>';
 var R=sel.length==3?rep(p,b,sel.slice().sort(function(u,v){return u-v})):[];
-var h='<div class=cyc style="grid-template-columns:repeat('+p+',16px)">';for(var c=0;c<p;c++)h+='<div class="hd'+(sel.indexOf(c)>=0?' sel':R.indexOf(c)>=0?' rep':'')+'" data-c='+c+' role=button tabindex=0 aria-label="column '+c+'">'+c+'</div>';
-A.forEach(function(r){r.forEach(function(x,c){h+='<div class="x'+x+(sel.indexOf(c)>=0?' sel':R.indexOf(c)>=0?' rep':'')+'"></div>'})});h+='</div>';document.getElementById('cgrid').innerHTML=h;
+var h='<div class=cyc>';for(var c=0;c<p;c++)h+='<div class="hd'+(sel.indexOf(c)>=0?' sel':R.indexOf(c)>=0?' rep':'')+'" data-c='+c+' role=button tabindex=0 aria-label="column '+c+'">'+c+'</div>';
+A.forEach(function(r){r.forEach(function(x,c){h+='<div class="x'+x+(sel.indexOf(c)>=0?' sel':R.indexOf(c)>=0?' rep':'')+'"></div>'})});h+='</div>';document.getElementById('cgrid').innerHTML=h;vfit(document.querySelector('#cgrid .cyc'),p,0,30);
 document.querySelectorAll('#cgrid .hd').forEach(function(x){function t(){var c=+x.dataset.c,i=sel.indexOf(c);if(i>=0)sel.splice(i,1);else{if(sel.length==3)sel=[];sel.push(c)}draw()}x.addEventListener('click',t);x.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}})});
 var pk=document.getElementById('cpk');if(sel.length<3){pk.textContent=sel.length?'Columns '+sel.join(', ')+' chosen. Tap '+(3-sel.length)+' more.':'Dark cells are 1, white are 0. Column g = '+b.g+' here.'}else{var S=sel.slice().sort(function(u,v){return u-v}),n1=cov(A,S),n2=cov(A,R);pk.innerHTML='Columns '+S.join(', ')+' show <b>'+n1+' of 8</b> combinations. They move to columns '+R.join(', ')+', which show <b>'+n2+' of 8</b>, the same answer, and contain 0 and '+(R.indexOf(1)>=0?'1':'g = '+b.g)+'.'}}
-draw()})();
+draw();window.addEventListener('resize',draw)})();
 (function(){function show(){var h=location.hash.slice(1),any=false;document.querySelectorAll('.vpanel').forEach(function(p){var on=p.dataset.panel===h;p.hidden=!on;if(on)any=true});
 document.getElementById('routes').hidden=any}
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){b.textContent='Select and copy'})}catch(e){b.textContent='Select and copy'}})});window.addEventListener('hashchange',show);document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.pushState(null,'',location.pathname+location.search);show();document.getElementById('routes').scrollIntoView()})});show()})();
