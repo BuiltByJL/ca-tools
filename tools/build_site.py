@@ -389,6 +389,18 @@ pre.out{white-space:pre-wrap;word-break:break-all}
 .prow{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
 .prow h4{font-size:.85rem;margin:0 0 6px;color:var(--mute);font-weight:600}
 .pnote{font-size:.9rem;margin-top:10px}
+
+.zchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.zchips button{font:600 .88rem system-ui;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.zchips button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg)}
+.zg{display:inline-grid;gap:2px;font:600 .82rem ui-monospace,Menlo,monospace}
+.zg div{min-width:26px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#f2f2ee}
+.zg .hd{background:none;color:var(--mute);font-size:.66rem;cursor:pointer}
+.zg .hd.sel{background:var(--acc);color:#fff}
+.zg .s1{background:#9fcdb0}.zg .b1{box-shadow:inset 0 -3px 0 #c98a00}
+.zg .h0{background:#eef3fb}.zg .h1{background:#cfe0f5}.zg .h2{background:#9dbce6}
+.zg .sel{outline:2px solid var(--acc);outline-offset:-2px}
+.zg .lab{background:none;color:var(--mute);font-size:.66rem;justify-content:flex-start;padding-right:4px}
 """.replace("@SERIF@", SERIF)
 
 
@@ -1978,7 +1990,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
     # How entries are verified (worked examples; one section per verification route)
     h0v = lambda p: site.href(2, p)
     vroutes = [("cphf", "Covering perfect hash families", 270, True), ("cyclo", "Cyclotomy, by symmetry", 140, True),
-               ("product", "Products of two arrays", 91, True), ("powercz", "Power construction (Colbourn and Zhou)", 50, False),
+               ("product", "Products of two arrays", 91, True), ("powercz", "Power construction (Colbourn and Zhou)", 50, True),
                ("fuse", "Fused and Bush orthogonal arrays", 35, False), ("sms", "Shokri, Moura and Stevens", 19, False),
                ("repcheck", "Column replacement", 10, False), ("small", "Zero sum, Roux doubling, weight classes", 8, False),
                ("derived", "Derived sizes", 0, False), ("bounds", "Lower bounds", 0, False)]
@@ -2070,8 +2082,52 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<div class=facts><div><b>120 + 225</b><span>rows in the ingredients</span></div><div><b>&minus;10</b><span>rows left out</span></div><div><b>335 &times; 2,210</b><span>the product</span></div></div>'
              '<p class=fine>Each of the 91 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. The proof in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, section product-ctj-1.</p></div></div>'
              '</section>'
-             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL)
-    vscript = r"""<script>(function(){var A=[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],sa=[],sb=[];
+             '<section class=vpanel id=powercz data-panel=powercz hidden>'
+             '<div class=vbar><a class=vback href="#" data-close>&larr; Back</a><h2>Power construction (Colbourn and Zhou)</h2><span class=cnt>50 verified entries</span></div>'
+             '<div class=vgrid><div>'
+             '<p>The array is assembled from a few small arrays, one per row of a pattern called a hash family. The table checks four conditions of the theorem exactly, then builds the array and compares its hash. It never reads the sets of columns of the large array.</p>'
+             '<div class=thm><b>The theorem.</b> Take a hash family H with M rows and k columns, where the columns are the polynomials of degree below e over the field with q elements and each row is the polynomials evaluated at one point. Give each row i a small array Q<sub>i</sub> on q columns, the ingredient. '
+             'Block i of the array is Q<sub>i</sub> with each column c replaced by its column H[i][c], and the blocks are stacked. Colbourn and Zhou (<a href="%s">2012</a>, Theorem 2.2 with Lemma 2.3) showed it is a CA(N; t, k, v) when '
+             '<b>(W)</b> every ingredient has at least t columns, <b>(A)</b> two columns of H agree in at most e&minus;1 rows, which holds because two different polynomials of degree below e agree at fewer than e points, '
+             '<b>(Q)</b> every ingredient shows the kinds of tuples it claims, a kind being how many times each symbol appears, and <b>(S)</b> every kind of tuple is claimed in more than (e&minus;1)&tau; rows, &tau; being the number of pairs of unequal values in it.</div>'
+             '<h3>Why it works</h3>'
+             '<p>Pick t columns and a tuple to find. A pair of positions wanting different values can be merged only in a row of H where the two columns agree, and by (A) that happens in at most e&minus;1 rows. So at most (e&minus;1)&tau; rows are spoiled, and by (S) some row whose ingredient claims this kind of tuple keeps every such pair apart. That ingredient has a run showing the tuple, by (Q) and (W), and its block copies the run into the chosen columns.</p></div>'
+             '<div class=try><h3>Try it: t = 2, v = 2, polynomials c<sub>0</sub> + c<sub>1</sub>x over GF(3)</h3>'
+             '<p>Nine columns, the nine polynomials. Row 0 of H evaluates them at x = 0 and uses CA(4; 2, 3, 2), which shows every pair. Row 1 evaluates at x = 1 and uses three runs that show only the pairs 01 and 10. Tap two column numbers to see which row of H keeps them apart.</p>'
+             '<div class=zchips id=zc></div>'
+             '<div class=prow><div><h4>H, the hash family</h4><div class=zg id=zh></div></div><div><h4>The array: block 0, then block 1</h4><div class=zg id=za></div></div></div>'
+             '<div class=pnote id=zn aria-live=polite></div></div></div>'
+             '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runpcz>Copy</button></div>'
+             '<p>In a copy of the repository, from its top folder. The second run drops row 1 of H, so the kind 01 is claimed in only one row, and (S) fails.</p>'
+             '<pre class=out id=runpcz>cat &gt; pcz.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "powercz-1",\n "t": 2, "v": 2, "e": 2, "field": {"q": 3, "p": 3, "m": 1},\n "family": {"type": "reed-solomon", "rows": [\n   {"point": 0, "forbidden": [], "ingredient": "full"},\n   {"point": 1, "forbidden": [], "ingredient": "mixed"}]},\n "ingredients": {\n   "full": {"rows": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]], "covers": {"all": true}},\n   "mixed": {"rows": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "covers": {"weights": [1, 1]}}},\n "expected": {"N": 7, "k": 9,\n  "array_sha256": "772d70057dc58856fc094c7bed1f8dcff08811fd1f9f8d3073e5a49b1b639384"}}\nEOF\npython3 tools/construction_cert.py pcz.json --write pcz.txt\n./ca_verify pcz.txt 2 2\n\npython3 -c "import json; c = json.load(open(\'pcz.json\')); c[\'family\'][\'rows\'].pop(); del c[\'ingredients\'][\'mixed\']; c[\'expected\'][\'N\'] = 4; json.dump(c, open(\'bad.json\', \'w\'))"\npython3 tools/construction_cert.py bad.json</pre></div>'
+             '<div><h3>What it prints</h3>'
+             '<div class=out>...\n<span class=c>pass [agreement]</span>\n<span class=c>pass [quilting]</span>\n<span class=c>pass [species]</span>\n...\n<span class=c>CERTIFICATE VALID</span>\n<span class=c>VERIFIED: CA(N=7; t=2, k=9, v=2) - all 36 column sets fully cover all 4 tuples</span>\n\n...\n<span class=x>FAIL [species] weight 1 (tau = 1) is declared in 1 rows; Lemma 2.3 needs more than (e-1)*tau = 1, i.e. at least 2</span>\n<span class=x>FAIL [sha256] the rebuilt array has canonical sha256 8370a8b8..., the certificate claims 772d7005...</span>\n<span class=x>CERTIFICATE REJECTED: 2 failure(s) in sha256, species</span></div>'
+             '<p class=fine>Shortened: the ... stand for the other checks, the table of kinds and the lines that name the certificate, and long hashes are cut.</p></div>'
+             '<div><h3>In the table</h3>'
+             '<p>Christopher Smolen\'s <a href="%s">CA(184; 4, 729, 2)</a> matches the size Colbourn\'s table gives for this construction, now with the array itself checked. Its hash family has 9 rows over GF(9), with e = 3, and four small ingredients: one cut from the Paley CA(24; 4, 12, 2) and three found by annealing.</p>'
+             '<div class=facts><div><b>11,671,285,626</b><span>sets of 4 columns in the array</span></div><div><b>184</b><span>rows from 9 blocks</span></div><div><b>under a second</b><span>to check the certificate</span></div></div>'
+             '<p class=fine>Each of the 50 entries has a page with its certificate and the commands to rebuild and check it, linked from its row in the table. The proof in full: <a href="%s/blob/main/tools/CONSTRUCTION_CERT.md">tools/CONSTRUCTION_CERT.md</a>, section Power CZ.</p></div></div>'
+             '</section>'
+             '</main>') % (h0v("learn/"), rcards, REPO_URL, h0v(row_path(5, 3, 121)), REPO_URL, h0v(cons_path["groemping-2026-12-cycshift-6/CA_24172_4_6043_6.cert.json"]), REPO_URL, h0v(ref_path("pca-ct2013")), h0v(cons_path["bai-xundi-2026-12-cert/CA_335_2_2210_10.cert.json"]), REPO_URL, h0v(ref_path("power-cz2012")), h0v(cons_path["smolen-2026-11-powercz729/CA_184_4_729_2.cert.json"]), REPO_URL)
+    vscript = r"""<script>(function(){var cols=[];for(var a=0;a<3;a++)for(var b=0;b<3;b++)cols.push([a,b]);var Q=[[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],[[1,0,0],[0,1,0],[0,0,1]]],both=true,sel=[];
+function H(){var r=[cols.map(function(c){return c[0]%3})];if(both)r.push(cols.map(function(c){return (c[0]+c[1])%3}));return r}
+function draw(){var h=H(),A=[];h.forEach(function(row,i){Q[i].forEach(function(q,j){A.push([i,j,row.map(function(x){return q[x]})])})});
+document.getElementById('zc').innerHTML='<button type=button data-z=1 aria-pressed='+both+'>Both rows of H</button><button type=button data-z=0 aria-pressed='+(!both)+'>Only row 0 of H</button>';
+document.querySelectorAll('#zc button').forEach(function(x){x.addEventListener('click',function(){both=x.dataset.z=='1';draw()})});
+var g='<div class=lab></div>';cols.forEach(function(c,i){g+='<div class="hd'+(sel.indexOf(i)>=0?' sel':'')+'" data-c='+i+' title="'+c[0]+' + '+c[1]+'x">'+i+'</div>'});
+h.forEach(function(row,i){g+='<div class=lab>x = '+i+'</div>';row.forEach(function(x,c){g+='<div class="h'+x+(sel.indexOf(c)>=0?' sel':'')+'">'+x+'</div>'})});
+var zh=document.getElementById('zh');zh.style.gridTemplateColumns='auto repeat(9,26px)';zh.innerHTML=g;
+var a='<div class=lab></div>';cols.forEach(function(c,i){a+='<div class="hd'+(sel.indexOf(i)>=0?' sel':'')+'" data-c='+i+'>'+i+'</div>'});
+A.forEach(function(r){a+='<div class=lab>Q'+r[0]+' run '+r[1]+'</div>';r[2].forEach(function(x,c){a+='<div class="s'+x+(r[0]==1?' b1':'')+(sel.indexOf(c)>=0?' sel':'')+'">'+x+'</div>'})});
+var za=document.getElementById('za');za.style.gridTemplateColumns='auto repeat(9,26px)';za.innerHTML=a;
+var bad=0;for(var p=0;p<9;p++)for(var q=p+1;q<9;q++){var s={};A.forEach(function(r){s[r[2][p]+''+r[2][q]]=1});if(Object.keys(s).length<4)bad++}
+var n=document.getElementById('zn'),msg=(bad?'<span style="color:#b3261e;font-weight:700">'+bad+' of 36 pairs of columns miss a pair of symbols. The kinds 01 and 10 are claimed in one row only, and (S) needs more than (e&minus;1)&times;1 = 1.</span>':'<span style="color:var(--ver);font-weight:700">All 36 pairs of columns show all 4 pairs of symbols: a CA(7; 2, 9, 2).</span>');
+if(sel.length==2){var c1=sel[0],c2=sel[1],sep=h.map(function(row,i){return row[c1]!=row[c2]?i:-1}).filter(function(i){return i>=0});
+msg+='<br>Columns '+c1+' and '+c2+' are '+cols[c1][0]+' + '+cols[c1][1]+'x and '+cols[c2][0]+' + '+cols[c2][1]+'x. '+(sep.length?'Row'+(sep.length>1?'s ':' ')+sep.join(' and ')+' of H keep'+(sep.length>1?'':'s')+' them apart, so 01 and 10 come from block'+(sep.length>1?'s ':' ')+sep.join(' and ')+'. ':'No row of H keeps them apart, so they read the same in every run and 01 and 10 never appear. ')+'00 and 11 come from block 0, where row 0 shows every pair.'}
+else msg+=' Tap two column numbers.';n.innerHTML=msg;
+document.querySelectorAll('#zh .hd,#za .hd').forEach(function(x){x.addEventListener('click',function(){var c=+x.dataset.c,i=sel.indexOf(c);if(i>=0)sel.splice(i,1);else{if(sel.length==2)sel=[];sel.push(c)}draw()})})}
+draw()})();
+(function(){var A=[[0,0,0],[0,1,1],[1,0,1],[1,1,0]],sa=[],sb=[];
 function relabel(M,R,base){var X=M.map(function(r){return r.slice()});for(var c=0;c<3;c++){var m={};R.forEach(function(r,i){m[X[r][c]]=base+i});var src=[0,1].filter(function(s){return !(s in m)}),used=R.map(function(r,i){return base+i}),dst=[0,1].filter(function(s){return used.indexOf(s)<0});src.forEach(function(s,i){m[s]=dst[i]});X.forEach(function(r){r[c]=m[r[c]]})}return X}
 function okS(R,M){for(var i=0;i<R.length;i++)for(var j=i+1;j<R.length;j++)for(var c=0;c<3;c++)if(M[R[i]][c]==M[R[j]][c])return [R[i],R[j],c];return null}
 function grid(id,M,R,cl){var h='<div class=hd></div>';for(var c=0;c<3;c++)h+='<div class=hd>'+c+'</div>';M.forEach(function(r,n){h+='<div class="hd row" data-'+cl+'='+n+'>row '+n+'</div>';r.forEach(function(x){h+='<div class="row s'+x+(R.indexOf(n)>=0?' pick':'')+'" data-'+cl+'='+n+'>'+x+'</div>'})});var g=document.getElementById(id);g.style.gridTemplateColumns='auto repeat(3,30px)';g.innerHTML=h}
