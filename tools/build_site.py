@@ -409,6 +409,17 @@ pre.out{white-space:pre-wrap;word-break:break-all}
 .zg .h0{background:#eef3fb}.zg .h1{background:#cfe0f5}.zg .h2{background:#9dbce6}
 .zg .sel{outline:2px solid var(--acc);outline-offset:-2px}
 .zg .lab{background:none;color:var(--mute);font-size:.8rem;justify-content:flex-start;padding-right:8px}
+
+.vpanel:not([hidden]){display:flex;flex-direction:column}
+.vpanel>.vgrid{display:contents}
+.vpanel>.vbar{order:0}
+.vpanel>.vgrid>div:first-child{order:1;margin-top:22px}
+.vpanel>.vfoot{order:2}
+.vpanel>.vgrid>.try{order:3;margin-top:30px}
+.code,.out{background:#f6f7f4 !important;color:var(--fg) !important;border:1px solid var(--line);border-left:3px solid var(--ver)}
+.out .c,.code .c{color:#0b6e3a !important;font-weight:600}.out .x,.code .x{color:#b3261e !important;font-weight:600}
+.cpb{background:#fff !important;color:var(--fg) !important;border:1px solid var(--line) !important}
+.cpb:hover{border-color:#5fa77d !important}
 """.replace("@SERIF@", SERIF)
 
 
@@ -1454,7 +1465,7 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
                 '<h1 style="font-size:2rem;margin:0 0 4px">%s</h1><p class=mute style="margin:0 0 20px">A certificate: a short recipe that builds %s. '
                 'The table checks the recipe exactly instead of storing the array, and anyone can do the same with the steps below.</p>'
                 '<dl><dt>builds</dt><dd>%s</dd>%s</dl></section>'
-                '<aside><a class=dlb href="%s">%s</a><div class=dls><a href="%s">Table row</a><a href="#check">Rebuild it</a></div><div class=sha>%s</div></aside></div>'
+                '<aside><a class=dlb href="%s">%s</a><div class=dls><a href="%s">Table row</a><a href="#check">How to rebuild it</a></div><div class=sha>%s</div></aside></div>'
                 '<section class="chk one" id=check><div class=intro><h2>Rebuild and verify</h2><p>%s Run these in a terminal. They work on Linux and on a Mac with the command line tools of Xcode, where <code>sha256sum</code> is <code>shasum -a 256</code>.</p></div>'
                 '<div>%s</div></section></main>') % (
             h(""), h(cell_path(t, v)), t, v, format(k, ","), E(title), ca(n, t, k, v), tgt, kind_dd, dl_url, E(dl_label), h(row_path(t, v, k)), sha_line, intro, steps_html(steps))
@@ -2022,15 +2033,15 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<h3>Why it works</h3>'
              '<p>Take two columns with independent vectors u and w, and any pair of symbols (a, b) we want to see there. The equations &beta; &middot; u = a and &beta; &middot; w = b have exactly one solution &beta;, '
              'because u and w are independent. For (0, 0) that is &beta; = 0, the all-zero run. For any other pair it is a nonzero &beta;, which is one of the runs. So every pair of symbols appears.</p></div>'
-             '<div class=try><h3>Try it: q = 3, t = 2, one row, four columns</h3>'
+             '<div class=try><h3>Example: q = 3, t = 2, one row, four columns</h3>'
              '<p>Two vectors are independent when neither is a multiple of the other. Tap a vector to change it.</p>'
              '<div class=trow><div><div class=vecs id=vecs></div><ul class=pairs2 id=vpairs aria-live=polite></ul><div class=verdict id=vverdict></div></div>'
              '<div class=arrg id=varr aria-label="The covering array the family gives"></div></div></div></div>'
-             '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runcphf>Copy</button></div>'
+             '<div class=vfoot><div><div class=runh><h3>Commands to check it</h3><button type=button class=copy data-copy=runcphf>Copy</button></div>'
              '<p>In a copy of the repository (<code>git clone %s</code>), from its top folder. Each vector is written as one number, 3a + b for (a, b), so (0,1), (1,0), (1,1), (1,2) are 1 3 4 5.</p>'
              '<pre class=out id=runcphf>cc -O3 -pthread -o ca_verify ca_verify.c\ncc -O3 -o cphfcheck tools/cphf/cphfcheck.c -lm\n\nprintf \'1 3 4 5\\n\' &gt; toy.txt\n./cphfcheck toy.txt 2 3 full\n./cphfcheck toy.txt 2 3 expand toy_ca.txt\n./ca_verify toy_ca.txt 2 3\n\nprintf \'1 3 4 2\\n\' &gt; bad.txt\n./cphfcheck bad.txt 2 3 full</pre>'
              '<p class=fine>The last vector of bad.txt is 2, which is (0,2), twice (0,1).</p></div>'
-             '<div><h3>What it prints</h3>'
+             '<div><h3>What they print</h3>'
              '<div class=out>CPHF candidate: n=1 k=4 q=3 t=2 mode=full\nchecked 6 t-sets, uncovered 0\n<span class=c>RESULT: CPHF(1; 4, 3, 2) - gives CA(9; 2, 4, 3)</span>\nwrote CA(9; 2, 4, 3)\nread 9 rows x 4 columns over v=3 (t=2, 4 threads)\nchecked 6 column sets in 0.00 s (avx2, one-hot lanes)\n<span class=c>VERIFIED: CA(N=9; t=2, k=4, v=3) - all 6 column sets fully cover all 9 tuples</span>\nCPHF candidate: n=1 k=4 q=3 t=2 mode=full\nchecked 6 t-sets, <span class=x>uncovered 1</span>\n<span class=x>first uncovered: 0 3</span></div>'
              '<p class=fine>toy_ca.txt holds the same 9 runs as the array above. The thread count and the "avx2" note depend on your computer.</p></div>'
              '<div><h3>In the table</h3>'
@@ -2050,13 +2061,13 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<p>Moving every row and every column along by one, so r becomes r + 1 and c becomes c + 1, leaves c &minus; r unchanged, so the array maps onto itself with its rows in a new order. '
              'Multiplying rows and columns by a square a does the same, because a(c &minus; r) has the same symbol as c &minus; r. A set of columns and its image under these moves show exactly the same combinations. '
              'Every set can be moved to one that contains column 0 and either column 1 or column g, so only those sets need checking.</p></div>'
-             '<div class=try><h3>Try it: v = 2, strength 3</h3>'
+             '<div class=try><h3>Example: v = 2, strength 3</h3>'
              '<p>Pick a prime. Then tap three column numbers to choose a set: it is shown in blue, and the set it moves to, containing column 0 and 1 or g, in gold.</p>'
              '<div class=prow><div style="flex:1 1 0"><div class=pchips id=cp></div><div class=cstat id=cst></div><div class=cpick id=cpk aria-live=polite></div></div><div style="flex:1.7 1 0"><div id=cgrid></div></div></div></div></div>'
-             '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runcyc>Copy</button></div>'
+             '<div class=vfoot><div><div class=runh><h3>Commands to check it</h3><button type=button class=copy data-copy=runcyc>Copy</button></div>'
              '<p>In a copy of the repository, from its top folder. The certificate for p = 19 is a few lines of JSON. The same certificate with p = 13 fails.</p>'
              '<pre class=out id=runcyc>cat &gt; c19.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "cyclo-1",\n "t": 3, "v": 2, "p": 19, "g": 2, "form": "plain",\n "expected": {"N": 19, "k": 19,\n  "array_sha256": "e47e4c6d8a68adf49d43c6a078c9cdf64eacb7b2abd37b6c3ee455f993e679a9"}}\nEOF\npython3 tools/construction_cert.py c19.json\n\ncat &gt; c13.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "cyclo-1",\n "t": 3, "v": 2, "p": 13, "g": 2, "form": "plain",\n "expected": {"N": 13, "k": 13,\n  "array_sha256": "64bf8345d86f971d7f6b7dc507e37aaceec9e5a889d8773c0e7aa409561ff171"}}\nEOF\npython3 tools/construction_cert.py c13.json</pre></div>'
-             '<div><h3>What it prints</h3>'
+             '<div><h3>What they print</h3>'
              '<div class=out>certificate c19.json: cyclo-1, t = 3, v = 2, p = 19, g = 2, plain form, 19 columns of 19\npass [cyclo_params]\npass [cyclo_symmetry]\npass [cyclo_coverage]\n...\nN = 19  k = 19  t = 3  v = 2  sha256 = e47e4c6d...\n<span class=c>CERTIFICATE VALID</span>\n\ncertificate c13.json: cyclo-1, t = 3, v = 2, p = 13, g = 2, plain form, 13 columns of 13\npass [cyclo_params]\npass [cyclo_symmetry]\n<span class=x>FAIL [cyclo_coverage] columns 0 and 1 (in check order): missing: columns (0,1,7) tuple (1,1,1)\nFAIL [cyclo_coverage] columns 0 and 2 (in check order): missing: columns (0,2,11) tuple (1,1,1)</span>\n...\n<span class=x>CERTIFICATE REJECTED: 2 failure(s) in cyclo_coverage</span></div>'
              '<p class=fine>Shortened: the ... stand for the checks of the symbols, the size and the hash, which pass in both runs, and the hash of the certificate file itself.</p></div>'
              '<div><h3>In the table</h3>'
@@ -2074,14 +2085,14 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<h3>Why it works</h3>'
              '<p>Take two columns (i, j) and (i\', j\'). If j and j\' differ, the rows from B show every pair in them, because B covers columns j and j\'. If j = j\', then i and i\' differ and the rows from A show every pair of different symbols. '
              'A row that reads the same symbol c in every column only ever shows the pair (c, c), and the theorem shows that pair is always shown by another row that stays. So it can go.</p></div>'
-             '<div class=try><h3>Try it: two copies of CA(4; 2, 3, 2)</h3>'
+             '<div class=try><h3>Example: two copies of CA(4; 2, 3, 2)</h3>'
              '<p>Tap a row of A and a row of B to leave them out. Each is relabelled to read one symbol across, 0 for A and 1 for B. The product shrinks from 8 rows to 6, and every pair of its 9 columns is still covered.</p>'
              '<div class=prow><div style="flex:4 1 0"><h4>A</h4><div class=pgrid id=pa></div></div><div style="flex:4 1 0"><h4>B</h4><div class=pgrid id=pb></div></div><div style="flex:10 1 0"><h4 id=pph>The product</h4><div class=pgrid id=pp></div></div></div><div class=pnote id=pn aria-live=polite></div></div></div>'
-             '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runprod>Copy</button></div>'
+             '<div class=vfoot><div><div class=runh><h3>Commands to check it</h3><button type=button class=copy data-copy=runprod>Copy</button></div>'
              '<p>In a copy of the repository, from its top folder. The first certificate leaves out row 0 of each ingredient. The second tries to leave out rows 0 and 1 of A, which agree in column 0.</p>'
              '<pre class=out id=runprod>cat &gt; prod.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "product-ctj-1", "t": 2, "v": 2,\n "first": {"rows": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]]},\n "second": {"rows": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]]},\n "constant": [[0], [0]],\n "expected": {"N": 6, "k": 9,\n  "array_sha256": "9930408cf8881e9f6b551900a9a79621d8336e7010675c4aedc5ac8bfcfcf2ae"}}\nEOF\npython3 tools/construction_cert.py prod.json --write prod.txt\n./ca_verify prod.txt 2 2\n\nsed \'s/"constant": \\[\\[0\\], \\[0\\]\\]/"constant": [[0, 1], []]/\' prod.json &gt; bad.json\npython3 tools/construction_cert.py bad.json</pre>'
              '<p class=fine>ca_verify is built with <code>cc -O3 -pthread -o ca_verify ca_verify.c</code>, as in the first example.</p></div>'
-             '<div><h3>What it prints</h3>'
+             '<div><h3>What they print</h3>'
              '<div class=out>...\nN = 6  k = 9  t = 2  v = 2  sha256 = 9930408c...\n<span class=c>CERTIFICATE VALID</span>\n<span class=c>VERIFIED: CA(N=6; t=2, k=9, v=2) - all 36 column sets fully cover all 4 tuples</span>\n\n<span class=x>FAIL [ctj_constant] top: rows 0 and 1 of the first ingredient agree in column 0, so they cannot both be made constant with distinct symbols</span>\n<span class=x>FAIL [sha256] the rebuilt array has canonical sha256 123cbe46..., the certificate claims 9930408c...</span>\n<span class=x>CERTIFICATE REJECTED: 2 failure(s) in ctj_constant, sha256</span></div>'
              '<p class=fine>Shortened: the ... stand for the lines that name the certificate and list the checks that pass, and long hashes are cut.</p></div>'
              '<div><h3>In the table</h3>'
@@ -2099,15 +2110,15 @@ nb.forEach(function(n,i){J('t'+n[1]+'/v'+n[3]+'.json').then(function(dd){var y=r
              '<b>(Q)</b> every ingredient shows the kinds of tuples it claims, a kind being how many times each symbol appears, and <b>(S)</b> every kind of tuple is claimed in more than (e&minus;1)&tau; rows, &tau; being the number of pairs of unequal values in it.</div>'
              '<h3>Why it works</h3>'
              '<p>Pick t columns and a tuple to find. A pair of positions wanting different values can be merged only in a row of H where the two columns agree, and by (A) that happens in at most e&minus;1 rows. So at most (e&minus;1)&tau; rows are spoiled, and by (S) some row whose ingredient claims this kind of tuple keeps every such pair apart. That ingredient has a run showing the tuple, by (Q) and (W), and its block copies the run into the chosen columns.</p></div>'
-             '<div class=try><h3>Try it: t = 2, v = 2, polynomials c<sub>0</sub> + c<sub>1</sub>x over GF(3)</h3>'
+             '<div class=try><h3>Example: t = 2, v = 2, polynomials c<sub>0</sub> + c<sub>1</sub>x over GF(3)</h3>'
              '<p>Nine columns, the nine polynomials. Row 0 of H evaluates them at x = 0 and uses CA(4; 2, 3, 2), which shows every pair. Row 1 evaluates at x = 1 and uses three runs that show only the pairs 01 and 10. Tap two column numbers to see which row of H keeps them apart.</p>'
              '<div class=zchips id=zc></div>'
              '<div class=prow><div><h4>H, the hash family</h4><div class=zg id=zh></div></div><div><h4>The array: block 0, then block 1</h4><div class=zg id=za></div></div></div>'
              '<div class=pnote id=zn aria-live=polite></div></div></div>'
-             '<div class=vfoot><div><div class=runh><h3>Run it yourself</h3><button type=button class=copy data-copy=runpcz>Copy</button></div>'
+             '<div class=vfoot><div><div class=runh><h3>Commands to check it</h3><button type=button class=copy data-copy=runpcz>Copy</button></div>'
              '<p>In a copy of the repository, from its top folder. The second run drops row 1 of H, so the kind 01 is claimed in only one row, and (S) fails.</p>'
              '<pre class=out id=runpcz>cat &gt; pcz.json &lt;&lt;\'EOF\'\n{"format": "construction-cert-1", "construction": "powercz-1",\n "t": 2, "v": 2, "e": 2, "field": {"q": 3, "p": 3, "m": 1},\n "family": {"type": "reed-solomon", "rows": [\n   {"point": 0, "forbidden": [], "ingredient": "full"},\n   {"point": 1, "forbidden": [], "ingredient": "mixed"}]},\n "ingredients": {\n   "full": {"rows": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]], "covers": {"all": true}},\n   "mixed": {"rows": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "covers": {"weights": [1, 1]}}},\n "expected": {"N": 7, "k": 9,\n  "array_sha256": "772d70057dc58856fc094c7bed1f8dcff08811fd1f9f8d3073e5a49b1b639384"}}\nEOF\npython3 tools/construction_cert.py pcz.json --write pcz.txt\n./ca_verify pcz.txt 2 2\n\npython3 -c "import json; c = json.load(open(\'pcz.json\')); c[\'family\'][\'rows\'].pop(); del c[\'ingredients\'][\'mixed\']; c[\'expected\'][\'N\'] = 4; json.dump(c, open(\'bad.json\', \'w\'))"\npython3 tools/construction_cert.py bad.json</pre></div>'
-             '<div><h3>What it prints</h3>'
+             '<div><h3>What they print</h3>'
              '<div class=out>...\n<span class=c>pass [agreement]</span>\n<span class=c>pass [quilting]</span>\n<span class=c>pass [species]</span>\n...\n<span class=c>CERTIFICATE VALID</span>\n<span class=c>VERIFIED: CA(N=7; t=2, k=9, v=2) - all 36 column sets fully cover all 4 tuples</span>\n\n...\n<span class=x>FAIL [species] weight 1 (tau = 1) is declared in 1 rows; Lemma 2.3 needs more than (e-1)*tau = 1, i.e. at least 2</span>\n<span class=x>FAIL [sha256] the rebuilt array has canonical sha256 8370a8b8..., the certificate claims 772d7005...</span>\n<span class=x>CERTIFICATE REJECTED: 2 failure(s) in sha256, species</span></div>'
              '<p class=fine>Shortened: the ... stand for the other checks, the table of kinds and the lines that name the certificate, and long hashes are cut.</p></div>'
              '<div><h3>In the table</h3>'
