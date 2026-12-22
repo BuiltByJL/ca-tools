@@ -13,7 +13,7 @@ those rows are constant. The product takes the Cartesian product of the kept col
 across the second and tiling the second across the first, and drops the r constant rows of the second factor, which
 the first already holds. Two different product columns differ in at least one factor, which covers every ordered
 pair of symbols in them. The factors, their rows and columns (zero-based), and the table rows they come from are in
-materials/proof.json (the first 20) and materials/proof-supplement.json (the other 9). The submitter's words: an
+materials/proof.json (the first 20) and materials/proof-supplement.json.gz (the other 9, gzip-compressed). The submitter's words: an
 established construction, not a claim of a new general construction.
 
 Built from: arrays of this table, credited to their builders as in the table: CA_42_2_8_6.txt, CA_61_2_22_6.txt, CA_49_2_8_7.txt, CA_77_2_16_7.txt, CA_91_2_63_7.txt, CA_88_2_17_8.txt, CA_104_2_33_8.txt, CA_120_2_80_8.txt, CA_121_2_81_8.txt, CA_125_2_82_8.txt, CA_127_2_83_8.txt, CA_135_2_100_8.txt, CA_81_2_10_9.txt, CA_105_2_13_9.txt, CA_117_2_28_9.txt, CA_144_2_82_9.txt, CA_156_2_100_9.txt, CA_160_2_101_9.txt, CA_179_2_133_9.txt, CA_180_2_134_9.txt, CA_180_2_243_9.txt, CA_180_2_244_9.txt.
