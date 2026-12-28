@@ -4076,6 +4076,7 @@ t,v,k,best_N,smallest_array_N,proven_floor,status
 3,4,277,321,321,96,beat_best
 3,4,279,344,344,96,beat_best
 3,4,286,344,344,96,beat_best
+3,4,287,359,359,96,beat_best
 3,4,304,364,364,96,beat_best
 3,4,325,364,364,96,beat_best
 3,4,336,364,364,96,beat_best
