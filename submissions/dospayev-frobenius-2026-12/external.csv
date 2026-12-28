@@ -1,0 +1,2 @@
+t,v,k,N,location,sha256,source_detail,construction,builds_on,credit,notes
+5,8,65,161736,https://zenodo.org/records/25715852/files/CA_161736_5_65_8.zip::CA_161736_5_65_8.txt,a66b914f2dc988f2d9aba694fc811af5eb81a5be40c41bbb4710541f950ed81d,"Shokri, Moura and Stevens, arXiv:2612.15106, generalized Bush construction. Explicit parameters and changes for CA(161736, 5, 65, 8) in HOW.md.","Generalized Bush CPHF with Frobenius overlaps and separate translations in the last column, removing inputs by finite projection identities",cphf-smc2006;gbush-sms2026;oa-bush1952,Abylay Dospayev,
