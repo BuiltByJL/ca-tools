@@ -19,7 +19,7 @@ Counts as of 2026-12-28, the latest entry date in the table:
 - rows: 20,316 (CITED 13,982, VERIFIED 6,134, SCREENED 194, FAILED_PENDING_RECHECK 3, DISPUTED 3)
 - arrays to download: 5,001, 3,688 stored here and 1,313 on Zenodo
 - arrays stored here: 3,688 (796 equal the best-known size for their parameters at entry, 2,728 are smaller than the November 2024 snapshot's recorded best, 1 is larger than a snapshot value that has a DISPUTED row, 89 are larger than the best known size at entry, entered through the submission check, 74 are screened, not verified in full)
-- VERIFIED rows by how they were checked: direct 5,123, certificate 666, certificate + fusing 2, construction certificate 343
+- VERIFIED rows by how they were checked: direct 5,123, certificate 645, certificate + fusing 2, certificate by theorem 21, construction certificate 343
 - VERIFIED rows by where the array is: array stored here 3,641, array on Zenodo 1,301, proved by a stored certificate 794, array at its original public source (NIST library, Dwyer's CA_Database) 243, array withdrawn (size, hash and check record kept) 139, identified by its family 16
 - against the frozen tables at their 13,641 points, the lookups over CITED and VERIFIED rows give a smaller N at 4,764 and more columns at 4,770, and a worse value at 0
 - rows whose N is above 2^31 - 1, the largest 32-bit integer (so table/ca_table.R reads N as numeric): 847
