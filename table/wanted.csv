@@ -4929,6 +4929,7 @@ t,v,k,best_N,smallest_array_N,proven_floor,status
 3,11,134,3749,3749,1452,beat_best
 3,11,144,3751,3751,1452,beat_best
 3,11,145,3872,3872,1452,beat_best
+3,11,146,3970,3970,1452,beat_best
 3,11,181,3971,3971,1452,beat_best
 3,11,184,3971,3971,1452,beat_best
 3,11,192,3971,3971,1452,beat_best
