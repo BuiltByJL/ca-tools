@@ -5370,6 +5370,7 @@ t,v,k,best_N,smallest_array_N,proven_floor,status
 3,8,91,1446,1446,576,beat_best
 3,8,110,1520,1520,576,beat_best
 3,8,117,1520,1520,576,beat_best
+3,8,128,1520,1520,576,beat_best
 3,8,194,1552,1552,576,beat_best
 3,8,200,1912,1912,576,beat_best
 3,8,212,1912,1912,576,beat_best
@@ -6066,7 +6067,7 @@ t,v,k,best_N,smallest_array_N,proven_floor,status
 3,16,345,12256,12256,4352,beat_best
 3,16,381,12256,12256,4352,beat_best
 3,16,470,12256,12256,4352,beat_best
-3,16,512,12271,12271,4352,beat_best
+3,16,512,12256,12256,4352,beat_best
 3,16,514,12271,12271,4352,beat_best
 3,16,544,12285,12285,4352,beat_best
 3,16,546,12286,12286,4352,beat_best
