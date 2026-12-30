@@ -235,7 +235,7 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 3,2,2369,2451,31,R8,"binary strength t >= 3, Kleitman-Spencer bound (8) (Kleitman and Spencer 1973, (8) p. 259)",binary-ks1973,"R8 Kleitman and Spencer 1973, (8) p. 259",published
 3,2,2452,5808,33,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 32 rows",published
 3,2,5809,13764,37,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 36 rows",published
-3,2,13765,14641,41,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 40 rows",published
+3,2,13765,16434,41,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 40 rows",published
 3,3,4,4,27,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 3,3,5,5,33,R5,"published value: SBA balca (CAK(32;3,3)=4); Chateauneuf, Colbourn, Kreher 1999",lb-khks2023;ck-cck1999,"R5 CAN(3,5,3) >= 33: SBA balca (CAK(32;3,3)=4); Chateauneuf, Colbourn, Kreher 1999",published
 3,3,6,6,33,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-khks2023;lb-kmnnos2020,"R2 3 x CAN(2,5,3) >= 11 [R5 CAN(2,5,3) >= 11: Kokkala et al., arXiv 1901.03594, Table 2; SBA balca (CAK(10;2,3)=4)]",published
