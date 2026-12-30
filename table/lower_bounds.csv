@@ -476,7 +476,12 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 4,2,3414,3501,67,R8,"binary strength t >= 3, Kleitman-Spencer bound (8) (Kleitman and Spencer 1973, (8) p. 259)",binary-ks1973,"R8 Kleitman and Spencer 1973, (8) p. 259",published
 4,2,3502,5809,73,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 72 rows",published
 4,2,5810,7898,74,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(3,5809,2) >= 37 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 36 rows]",published
-4,2,7899,10000,81,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 80 rows",published
+4,2,7899,13765,81,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 80 rows",published
+4,2,13766,17821,82,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(3,13765,2) >= 41 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 40 rows]",published
+4,2,17822,32616,89,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 88 rows",published
+4,2,32617,40212,90,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(3,32616,2) >= 45 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 44 rows]",published
+4,2,40213,77291,97,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 96 rows",published
+4,2,77292,83521,98,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(3,77291,2) >= 49 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 48 rows]",published
 4,3,5,5,81,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 4,3,6,6,99,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-khks2023;ck-cck1999,"R2 3 x CAN(3,5,3) >= 33 [R5 CAN(3,5,3) >= 33: SBA balca (CAK(32;3,3)=4); Chateauneuf, Colbourn, Kreher 1999]",published
 4,3,7,7,100,R5,"published value: Izquierdo-Marquez, Torres-Jimenez 2019",lb-it2019,"R5 CAN(4,7,3) >= 100: Izquierdo-Marquez, Torres-Jimenez 2019",published
@@ -490,7 +495,10 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 4,3,861,1718,189,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(3,860,3) >= 63 [R2 3 x CAN(2,859,3) >= 21 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
 4,3,1719,3219,207,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(3,1718,3) >= 69 [R2 3 x CAN(2,1717,3) >= 23 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
 4,3,3220,6437,216,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(3,3219,3) >= 72 [R2 3 x CAN(2,3218,3) >= 24 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
-4,3,6438,10000,234,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(3,6437,3) >= 78 [R2 3 x CAN(2,6436,3) >= 26 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
+4,3,6438,12157,234,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(3,6437,3) >= 78 [R2 3 x CAN(2,6436,3) >= 26 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
+4,3,12158,24312,243,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(3,12157,3) >= 81 [R2 3 x CAN(2,12156,3) >= 27 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
+4,3,24313,46191,261,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(3,24312,3) >= 87 [R2 3 x CAN(2,24311,3) >= 29 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
+4,3,46192,83521,270,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(3,46191,3) >= 90 [R2 3 x CAN(2,46190,3) >= 30 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
 4,4,5,5,256,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 4,4,6,7,257,R13,"no orthogonal array of index unity with this many columns (Bush 1952, pp. 427 and 431)",oa-bush1952,"R13 Bush 1952, pp. 427 and 431: v^t+1",published
 4,4,8,8,304,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-khks2023;lb-kmnnos2020,"R2 4 x CAN(3,7,4) >= 76 [R2 4 x CAN(2,6,4) >= 19 [R5 CAN(2,6,4) >= 19: Kokkala et al.; SBA balca (CAK(18;2,4)=5)]]",published
@@ -501,7 +509,9 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 4,4,861,1718,448,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 4 x CAN(3,860,4) >= 112 [R2 4 x CAN(2,859,4) >= 28 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
 4,4,1719,3219,496,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 4 x CAN(3,1718,4) >= 124 [R2 4 x CAN(2,1717,4) >= 31 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
 4,4,3220,6437,512,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 4 x CAN(3,3219,4) >= 128 [R2 4 x CAN(2,3218,4) >= 32 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
-4,4,6438,10000,560,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 4 x CAN(3,6437,4) >= 140 [R2 4 x CAN(2,6436,4) >= 35 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
+4,4,6438,12157,560,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 4 x CAN(3,6437,4) >= 140 [R2 4 x CAN(2,6436,4) >= 35 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
+4,4,12158,24312,576,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 4 x CAN(3,12157,4) >= 144 [R2 4 x CAN(2,12156,4) >= 36 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
+4,4,24313,32768,624,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 4 x CAN(3,24312,4) >= 156 [R2 4 x CAN(2,24311,4) >= 39 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
 4,5,5,6,625,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 4,5,7,7,626,R14,"no orthogonal array of index unity with this many columns (Kounias and Petros 1975, Theorem 2.2, Corollary 1, Theorem 3.3)",lb-kp1975,"R14 Kounias and Petros 1975, Theorem 3.3: CAN(4,7,5) >= 626",published
 4,5,8,8,675,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;fuse-ckrs2010,"R2 5 x CAN(3,7,5) >= 135 [R15 Colbourn, Keri, Rivas Soriano and Schlage-Puchta 2010, Theorem 8.1: v^3+10]",published
@@ -741,7 +751,11 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 5,2,3503,5810,146,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(4,3502,2) >= 73 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 72 rows]",published
 5,2,5811,6519,148,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(4,5810,2) >= 74 [R2 2 x CAN(3,5809,2) >= 37 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 36 rows]]",published
 5,2,6520,7899,161,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 160 rows",published
-5,2,7900,10201,162,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(4,7899,2) >= 81 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 80 rows]",published
+5,2,7900,13766,162,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(4,7899,2) >= 81 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 80 rows]",published
+5,2,13767,14286,164,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(4,13766,2) >= 82 [R2 2 x CAN(3,13765,2) >= 41 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 40 rows]]",published
+5,2,14287,17822,177,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 176 rows",published
+5,2,17823,31311,178,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(4,17822,2) >= 89 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 88 rows]",published
+5,2,31312,35676,193,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 192 rows",published
 5,3,6,6,243,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 5,3,7,7,297,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-khks2023;ck-cck1999,"R2 3 x CAN(4,6,3) >= 99 [R2 3 x CAN(3,5,3) >= 33 [R5 CAN(3,5,3) >= 33: SBA balca (CAK(32;3,3)=4); Chateauneuf, Colbourn, Kreher 1999]]",published
 5,3,8,8,300,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-it2019,"R2 3 x CAN(4,7,3) >= 100 [R5 CAN(4,7,3) >= 100: Izquierdo-Marquez, Torres-Jimenez 2019]",published
@@ -755,7 +769,9 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 5,3,862,1719,567,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,861,3) >= 189 [R2 3 x CAN(3,860,3) >= 63 [R2 3 x CAN(2,859,3) >= 21 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
 5,3,1720,3220,621,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,1719,3) >= 207 [R2 3 x CAN(3,1718,3) >= 69 [R2 3 x CAN(2,1717,3) >= 23 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
 5,3,3221,6438,648,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,3220,3) >= 216 [R2 3 x CAN(3,3219,3) >= 72 [R2 3 x CAN(2,3218,3) >= 24 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
-5,3,6439,10000,702,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,6438,3) >= 234 [R2 3 x CAN(3,6437,3) >= 78 [R2 3 x CAN(2,6436,3) >= 26 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
+5,3,6439,12158,702,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,6438,3) >= 234 [R2 3 x CAN(3,6437,3) >= 78 [R2 3 x CAN(2,6436,3) >= 26 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
+5,3,12159,24313,729,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,12158,3) >= 243 [R2 3 x CAN(3,12157,3) >= 81 [R2 3 x CAN(2,12156,3) >= 27 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
+5,3,24314,24389,783,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,24313,3) >= 261 [R2 3 x CAN(3,24312,3) >= 87 [R2 3 x CAN(2,24311,3) >= 29 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
 5,4,6,6,1024,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 5,4,7,8,1028,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;oa-bush1952,"R2 4 x CAN(4,6,4) >= 257 [R13 Bush 1952, pp. 427 and 431: v^t+1]",published
 5,4,9,9,1216,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-khks2023;lb-kmnnos2020,"R2 4 x CAN(4,8,4) >= 304 [R2 4 x CAN(3,7,4) >= 76 [R2 4 x CAN(2,6,4) >= 19 [R5 CAN(2,6,4) >= 19: Kokkala et al.; SBA balca (CAK(18;2,4)=5)]]]",published
@@ -1083,7 +1099,13 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 6,2,6039,6068,311,R8,"binary strength t >= 3, Kleitman-Spencer bound (8) (Kleitman and Spencer 1973, (8) p. 259)",binary-ks1973,"R8 Kleitman and Spencer 1973, (8) p. 259",published
 6,2,6069,6520,321,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 320 rows",published
 6,2,6521,7900,322,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(5,6520,2) >= 161 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 160 rows]",published
-6,2,7901,10051,324,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(5,7900,2) >= 162 [R2 2 x CAN(4,7899,2) >= 81 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 80 rows]]",published
+6,2,7901,13050,324,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(5,7900,2) >= 162 [R2 2 x CAN(4,7899,2) >= 81 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 80 rows]]",published
+6,2,13051,14287,353,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 352 rows",published
+6,2,14288,17823,354,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(5,14287,2) >= 177 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 176 rows]",published
+6,2,17824,28066,356,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(5,17823,2) >= 178 [R2 2 x CAN(4,17822,2) >= 89 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 88 rows]]",published
+6,2,28067,31312,385,R7,"binary strength t >= 3, Kleitman-Spencer bound (17) (Kleitman and Spencer 1973, (17) p. 261)",binary-ks1973,"R7 Kleitman and Spencer 1973, (17) p. 261: no array on 384 rows",published
+6,2,31313,40214,386,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(5,31312,2) >= 193 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 192 rows]",published
+6,2,40215,50653,388,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;binary-ks1973,"R2 2 x CAN(5,40214,2) >= 194 [R2 2 x CAN(4,40213,2) >= 97 [R7 Kleitman and Spencer 1973, (17) p. 261: no array on 96 rows]]",published
 6,3,7,7,729,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 6,3,8,8,891,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-khks2023;ck-cck1999,"R2 3 x CAN(5,7,3) >= 297 [R2 3 x CAN(4,6,3) >= 99 [R2 3 x CAN(3,5,3) >= 33 [R5 CAN(3,5,3) >= 33: SBA balca (CAK(32;3,3)=4); Chateauneuf, Colbourn, Kreher 1999]]]",published
 6,3,9,9,900,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-it2019,"R2 3 x CAN(5,8,3) >= 300 [R2 3 x CAN(4,7,3) >= 100 [R5 CAN(4,7,3) >= 100: Izquierdo-Marquez, Torres-Jimenez 2019]]",published
