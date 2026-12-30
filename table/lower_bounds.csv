@@ -32,7 +32,8 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 2,3,6436,12155,26,R10,"k <= (1/2) C(floor(2N/v), floor(N/v)) (Poljak and Tuza 1989, Theorem 1, p. 113)",lb-pt1989,"R10 Poljak and Tuza 1989, Theorem 1, p. 113",published
 2,3,12156,24310,27,R10,"k <= (1/2) C(floor(2N/v), floor(N/v)) (Poljak and Tuza 1989, Theorem 1, p. 113)",lb-pt1989,"R10 Poljak and Tuza 1989, Theorem 1, p. 113",published
 2,3,24311,46189,29,R10,"k <= (1/2) C(floor(2N/v), floor(N/v)) (Poljak and Tuza 1989, Theorem 1, p. 113)",lb-pt1989,"R10 Poljak and Tuza 1989, Theorem 1, p. 113",published
-2,3,46190,76473,30,R10,"k <= (1/2) C(floor(2N/v), floor(N/v)) (Poljak and Tuza 1989, Theorem 1, p. 113)",lb-pt1989,"R10 Poljak and Tuza 1989, Theorem 1, p. 113",published
+2,3,46190,92378,30,R10,"k <= (1/2) C(floor(2N/v), floor(N/v)) (Poljak and Tuza 1989, Theorem 1, p. 113)",lb-pt1989,"R10 Poljak and Tuza 1989, Theorem 1, p. 113",published
+2,3,92379,97252,32,R10,"k <= (1/2) C(floor(2N/v), floor(N/v)) (Poljak and Tuza 1989, Theorem 1, p. 113)",lb-pt1989,"R10 Poljak and Tuza 1989, Theorem 1, p. 113",published
 2,4,3,5,16,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 2,4,6,6,19,R5,"published value: Kokkala et al.; SBA balca (CAK(18;2,4)=5)",lb-khks2023;lb-kmnnos2020,"R5 CAN(2,6,4) >= 19: Kokkala et al.; SBA balca (CAK(18;2,4)=5)",published
 2,4,7,126,21,R5,"published value: Kokkala et al.; SBA balca (CAK(20;2,4)=6)",lb-khks2023;lb-kmnnos2020,"R5 CAN(2,7,4) >= 21: Kokkala et al.; SBA balca (CAK(20;2,4)=6)",published
