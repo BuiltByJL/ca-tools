@@ -516,7 +516,8 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 4,4,3220,6437,512,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 4 x CAN(3,3219,4) >= 128 [R2 4 x CAN(2,3218,4) >= 32 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
 4,4,6438,12157,560,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 4 x CAN(3,6437,4) >= 140 [R2 4 x CAN(2,6436,4) >= 35 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
 4,4,12158,24312,576,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 4 x CAN(3,12157,4) >= 144 [R2 4 x CAN(2,12156,4) >= 36 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
-4,4,24313,32768,624,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 4 x CAN(3,24312,4) >= 156 [R2 4 x CAN(2,24311,4) >= 39 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
+4,4,24313,46191,624,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 4 x CAN(3,24312,4) >= 156 [R2 4 x CAN(2,24311,4) >= 39 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
+4,4,46192,50653,640,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 4 x CAN(3,46191,4) >= 160 [R2 4 x CAN(2,46190,4) >= 40 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
 4,5,5,6,625,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 4,5,7,7,626,R14,"no orthogonal array of index unity with this many columns (Kounias and Petros 1975, Theorem 2.2, Corollary 1, Theorem 3.3)",lb-kp1975,"R14 Kounias and Petros 1975, Theorem 3.3: CAN(4,7,5) >= 626",published
 4,5,8,8,675,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;fuse-ckrs2010,"R2 5 x CAN(3,7,5) >= 135 [R15 Colbourn, Keri, Rivas Soriano and Schlage-Puchta 2010, Theorem 8.1: v^3+10]",published
@@ -536,7 +537,8 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 4,6,861,1718,1512,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 6 x CAN(3,860,6) >= 252 [R2 6 x CAN(2,859,6) >= 42 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
 4,6,1719,3219,1692,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 6 x CAN(3,1718,6) >= 282 [R2 6 x CAN(2,1717,6) >= 47 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
 4,6,3220,6437,1728,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 6 x CAN(3,3219,6) >= 288 [R2 6 x CAN(2,3218,6) >= 48 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
-4,6,6438,10099,1908,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 6 x CAN(3,6437,6) >= 318 [R2 6 x CAN(2,6436,6) >= 53 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
+4,6,6438,12157,1908,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-smm1998,"R2 6 x CAN(3,6437,6) >= 318 [R2 6 x CAN(2,6436,6) >= 53 [R16 Stevens, Moura and Mendelsohn 1998, Theorem 4, eq. (4)]]",published
+4,6,12158,12167,1944,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 6 x CAN(3,12157,6) >= 324 [R2 6 x CAN(2,12156,6) >= 54 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]",published
 4,7,5,9,2401,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 4,7,10,10,2478,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;fuse-ckrs2010,"R2 7 x CAN(3,9,7) >= 354 [R15 Colbourn, Keri, Rivas Soriano and Schlage-Puchta 2010, Theorem 8.1: v^3+11]",published
 4,7,11,21,2695,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-nelson2026,"R2 7 x CAN(3,10,7) >= 385 [R2 7 x CAN(2,9,7) >= 55 [R5 CAN(2,9,7) >= 55: Nelson 2026, Zenodo preprint 10.5281/zenodo.25343103, Theorem 1 (no CA(54;2,9,7))]]",preprint
@@ -778,7 +780,7 @@ t,v,k_min,k_max,bound,rule,theorem,reference,derivation,status
 5,3,3221,6438,648,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,3220,3) >= 216 [R2 3 x CAN(3,3219,3) >= 72 [R2 3 x CAN(2,3218,3) >= 24 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
 5,3,6439,12158,702,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,6438,3) >= 234 [R2 3 x CAN(3,6437,3) >= 78 [R2 3 x CAN(2,6436,3) >= 26 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
 5,3,12159,24313,729,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,12158,3) >= 243 [R2 3 x CAN(3,12157,3) >= 81 [R2 3 x CAN(2,12156,3) >= 27 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
-5,3,24314,24389,783,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,24313,3) >= 261 [R2 3 x CAN(3,24312,3) >= 87 [R2 3 x CAN(2,24311,3) >= 29 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
+5,3,24314,29791,783,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-pt1989,"R2 3 x CAN(4,24313,3) >= 261 [R2 3 x CAN(3,24312,3) >= 87 [R2 3 x CAN(2,24311,3) >= 29 [R10 Poljak and Tuza 1989, Theorem 1, p. 113]]]",published
 5,4,6,6,1024,R0,"CAN(t,k,v) >= v^t",,R0 v^t,published
 5,4,7,8,1028,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;oa-bush1952,"R2 4 x CAN(4,6,4) >= 257 [R13 Bush 1952, pp. 427 and 431: v^t+1]",published
 5,4,9,9,1216,R2,"CAN(t,k,v) >= v CAN(t-1,k-1,v) (fixing a symbol)",lb-lkklf2011;lb-khks2023;lb-kmnnos2020,"R2 4 x CAN(4,8,4) >= 304 [R2 4 x CAN(3,7,4) >= 76 [R2 4 x CAN(2,6,4) >= 19 [R5 CAN(2,6,4) >= 19: Kokkala et al.; SBA balca (CAK(18;2,4)=5)]]]",published
