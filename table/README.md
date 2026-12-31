@@ -23,7 +23,7 @@ Counts as of 2026-12-30, the latest entry date in the table:
 - VERIFIED rows by where the array is: array stored here 4,348, array on Zenodo 1,515, proved by a stored certificate 1,041, array at its original public source (NIST library, Dwyer's CA_Database) 243, array withdrawn (size, hash and check record kept) 139, identified by its family 16
 - against the frozen tables at their 13,641 points, the lookups over CITED and VERIFIED rows give a smaller N at 4,982 and more columns at 5,002, and a worse value at 0
 - rows whose N is above 2^31 - 1, the largest 32-bit integer (so table/ca_table.R reads N as numeric): 847
-- frame file `ca_frame.csv`: 9,648 lines, 932 of them derived; add1 is in the working of 350 derived lines (39 at t = 3), and 165 workings mix two kinds of step; get is none on 0 VERIFIED row lines (arrays the table cannot point to), and 684 CITED row lines take get from a VERIFIED row tied at their step
+- frame file `ca_frame.csv`: 9,661 lines, 932 of them derived; add1 is in the working of 350 derived lines (39 at t = 3), and 165 workings mix two kinds of step; get is none on 0 VERIFIED row lines (arrays the table cannot point to), and 684 CITED row lines take get from a VERIFIED row tied at their step
 <!-- end of generated block -->
 
 The counts above are written by `../tools/consistency.py` after every
